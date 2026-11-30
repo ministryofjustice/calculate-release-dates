@@ -21,7 +21,7 @@
             <p class="govuk-body">
 
                 {% if adjudicationsErrors %}
-                   {{ adjudicationsErrors }}
+                   {{ adjudicationsErrors | safe }}
                    <li>
                        <p class="govuk-body govuk-!-margin-bottom-0">Update these details in <a href="{{ manageAdjudicationsUrl }}/adjudication-history/{{ model.prisonerDetail.offenderNo }}">Adjudications</a>.
                        </p>
@@ -29,7 +29,7 @@
                 {% endif %}
 
                 {% if adjustmentsErrors %}
-                   {{ adjustmentsErrors }}
+                   {{ adjustmentsErrors | safe }}
                    <li>
                        <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getAdjustmentsTabUrl() }}">Adjustments tab</a>.
                        </p>
@@ -37,7 +37,7 @@
                 {% endif %}
 
                 {% if courtCasesErrors %}
-                   {{ courtCasesErrors }}
+                   {{ courtCasesErrors | safe }}
                    <li>
                        <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getCourtCasesTabUrl() }}">Court cases tab</a>.
                        </p>
@@ -45,7 +45,7 @@
                 {% endif %}
 
                 {% if recallsErrors %}
-                   {{ recallsErrors }}
+                   {{ recallsErrors | safe }}
                    <li>
                        <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getRecallsTabUrl() }}">Recalls tab</a>.
                        </p>
