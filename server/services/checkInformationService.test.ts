@@ -244,7 +244,7 @@ describe('checkInformationService', () => {
     expect(model.isUnsupported).toBe(false)
     expect(model.validationErrors).toStrictEqual({
       messageType: ErrorMessageType.VALIDATION,
-      messages: [{ text: 'Missing dates' }],
+      messages: [{ text: 'Missing dates', fixSource: undefined }],
     })
     expect(telemetry.trackEvent).toHaveBeenCalledWith('validation-failures-requiring-fix', {
       count: 1,
@@ -279,7 +279,7 @@ describe('checkInformationService', () => {
 
     expect(model.validationErrors).toStrictEqual({
       messageType: ErrorMessageType.VALIDATION,
-      messages: [{ text: 'Missing dates' }],
+      messages: [{ text: 'Missing dates', fixSource: undefined }],
     })
     expect(telemetry.trackEvent).toHaveBeenCalledWith('validation-failures-requiring-fix', {
       count: 1,

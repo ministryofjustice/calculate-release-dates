@@ -133,15 +133,9 @@ export const convertValidationToErrorMessages = (validationMessages: ValidationM
     messageType: ErrorMessageType[validationMessages[0].type],
     messages: validationMessages.map(m => {
       if (m.contentType === 'HTML') {
-        if (m.fixSource) {
-          return { html: m.message, fixSource: m.fixSource } as ErrorMessage
-        }
-        return { html: m.message } as ErrorMessage
+        return { html: m.message, fixSource: m.fixSource } as ErrorMessage
       }
-      if (m.fixSource) {
-        return { text: m.message, fixSource: m.fixSource } as ErrorMessage
-      }
-      return { text: m.message } as ErrorMessage
+      return { text: m.message, fixSource: m.fixSource } as ErrorMessage
     }),
   }
 }
