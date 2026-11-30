@@ -39,7 +39,6 @@ import {
   ManualEntryRequest,
   NomisCalculationSummary,
   PersonComparisonInputs,
-  ReleaseDatesAndCalculationContext,
   SubmitCalculationRequest,
   SupportedValidationResponse,
   ValidationMessage,
@@ -483,15 +482,6 @@ export default class CalculateReleaseDatesApiClient extends RestClient {
     return this.get<NomisCalculationSummary>(
       {
         path: `/calculation/nomis-calculation-summary/${offenderSentCalcId}`,
-      },
-      asSystem(username),
-    )
-  }
-
-  getReleaseDatesForACalcReqId(calcReqId: number, username: string): Promise<ReleaseDatesAndCalculationContext> {
-    return this.get<ReleaseDatesAndCalculationContext>(
-      {
-        path: `/calculation/release-dates/${calcReqId}`,
       },
       asSystem(username),
     )

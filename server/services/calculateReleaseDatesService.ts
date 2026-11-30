@@ -31,7 +31,6 @@ import {
   PersonComparisonInputs,
   PrisonerCalculationOverview,
   ReleaseDateCalculationBreakdown,
-  ReleaseDatesAndCalculationContext,
   SubmitCalculationRequest,
   SupportedValidationResponse,
   ValidationMessage,
@@ -618,13 +617,6 @@ export default class CalculateReleaseDatesService {
 
   async getNomisCalculationSummary(offenderSentCalcId: number, username: string): Promise<NomisCalculationSummary> {
     return this.calculateReleaseDatesApiRestClient.getNomisCalculationSummary(offenderSentCalcId, username)
-  }
-
-  async getReleaseDatesForACalcReqId(
-    calcRequestId: number,
-    username: string,
-  ): Promise<ReleaseDatesAndCalculationContext> {
-    return this.calculateReleaseDatesApiRestClient.getReleaseDatesForACalcReqId(calcRequestId, username)
   }
 
   async hasIndeterminateSentences(bookingId: number, username: string): Promise<boolean> {
