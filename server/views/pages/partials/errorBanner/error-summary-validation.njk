@@ -1,46 +1,71 @@
+{% set adjudicationsErrors = '' %}
+{% set adjustmentsErrors = '' %}
+{% set courtCasesErrors = '' %}
+{% set recallsErrors = '' %}
+
 {% for error in validationErrors.messages %}
-    <li>
-        <p class="govuk-body">
-            {% if error.href %}
-                <a href="{{ error.href }}">{{ error.html | safe if error.html else error.text }}</a>
-            {% else %}
-                {{ error.html | safe if error.html else error.text | replace('\n', '<br>') | safe }}
-            {% endif %}
-
-             {% if error.fixSource != null %}
-                  {% if error.fixSource === 'ADJUSTMENTS' %}
-                       <li>
-                           <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getAdjustmentsTabUrl() }}">Adjustments tab</a>.
-                           </p>
-                       </li>
-                  {% endif %}
-
-                  {% if error.fixSource === 'ADJUDICATIONS' %}
-                       <li>
-                           <p class="govuk-body govuk-!-margin-bottom-0">Update these details in <a href="{{ manageAdjudicationsUrl }}/adjudication-history/{{ model.prisonerDetail.offenderNo }}">Adjudications</a>.
-                           </p>
-                       </li>
-                  {% endif %}
-
-                  {% if error.fixSource === 'COURT_CASES' %}
-                       <li>
-                           <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getCourtCasesTabUrl() }}">Court cases tab</a>.
-                           </p>
-                       </li>
-                  {% endif %}
-
-                  {% if error.fixSource === 'RECALLS'%}
-                       <li>
-                           <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getRecallsTabUrl() }}">Recalls tab</a>.
-                           </p>
-                       </li>
-                  {% endif %}
-             {% else %}
-                <li>
-                    <p class="govuk-body govuk-!-margin-bottom-0">Update these details in NOMIS and then <a href="">reload this page</a>.
-                    </p>
-                </li>
-             {% endif %}
-        </p>
-    </li>
+    {% if error.fixSource != null %}
+        {% if error.fixSource === 'ADJUDICATIONS' %}
+            {% set adjudicationsErrors = [adjudicationsErrors, error.text + '<br>'] | join %}
+        {% elseif error.fixSource === 'ADJUSTMENTS' %}
+            {% set adjustmentsErrors = [adjustmentsErrors, error.text + '<br>'] | join %}
+        {% elseif error.fixSource === 'COURT_CASES' %}
+            {% set courtCasesErrors = [courtCasesErrors, error.text + '<br>'] | join %}
+        {% elseif error.fixSource === 'RECALLS' %}
+            {% set recallsErrors = [recallsErrors, error.text + '<br>'] | join %}
+        {% endif %}
+    {% endif %}
 {% endfor %}
+
+        <li>
+            <p class="govuk-body">
+
+                {% if adjudicationsErrors %}
+                   {{ adjudicationsErrors }}
+                   <li>
+                       <p class="govuk-body govuk-!-margin-bottom-0">Update these details in <a href="{{ manageAdjudicationsUrl }}/adjudication-history/{{ model.prisonerDetail.offenderNo }}">Adjudications</a>.
+                       </p>
+                   </li>
+                {% endif %}
+
+                {% if adjustmentsErrors %}
+                   {{ adjustmentsErrors }}
+                   <li>
+                       <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getAdjustmentsTabUrl() }}">Adjustments tab</a>.
+                       </p>
+                   </li>
+                {% endif %}
+
+                {% if courtCasesErrors %}
+                   {{ courtCasesErrors }}
+                   <li>
+                       <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getCourtCasesTabUrl() }}">Court cases tab</a>.
+                       </p>
+                   </li>
+                {% endif %}
+
+                {% if recallsErrors %}
+                   {{ recallsErrors }}
+                   <li>
+                       <p class="govuk-body govuk-!-margin-bottom-0">Update these details in the <a href="{{ model.getRecallsTabUrl() }}">Recalls tab</a>.
+                       </p>
+                   </li>
+                {% endif %}
+
+                {% for error in validationErrors.messages %}
+                    {% if error.fixSource == null %}
+                                {% if error.href %}
+                                    <a href="{{ error.href }}">{{ error.html | safe if error.html else error.text }}</a>
+                                {% else %}
+                                    {{ error.html | safe if error.html else error.text | replace('\n', '<br>') | safe }}
+                                {% endif %}
+
+                                <li>
+                                    <p class="govuk-body govuk-!-margin-bottom-0">Update these details in NOMIS and then <a href="">reload this page</a>.
+                                    </p>
+                                </li>
+                    {% endif %}
+                {% endfor %}
+
+            </p>
+        </li>
