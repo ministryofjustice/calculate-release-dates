@@ -55,7 +55,6 @@ context('View journey tests', () => {
 
   it('View journey navigate to calculation history from latest calculation and then print notification slip', () => {
     cy.task('stubGetPrisonerCalculationOverview')
-    cy.task('stubGetReleaseDates')
     cy.task('stubAdjustmentsUsingAdjustmentsApi')
     const page: HistoricCalculationSummaryPage = {
       items: [

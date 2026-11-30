@@ -14,7 +14,6 @@ import {
   PageComparisonSummary,
   PreviouslyRecordedSLED,
   PrisonerCalculationOverview,
-  ReleaseDatesAndCalculationContext,
   ValidationMessage,
 } from '../../server/@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import type { PreviousGenuineOverride } from '../../server/@types/calculateReleaseDates/generated/types.gen'
@@ -1433,48 +1432,6 @@ export default {
         status: 200,
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },
         jsonBody: latestCalculation,
-      },
-    })
-  },
-  stubGetReleaseDates: (): SuperAgentRequest => {
-    const releaseDatesAndContext: ReleaseDatesAndCalculationContext = {
-      calculation: {
-        prisonerId: 'A1234AB',
-        bookingId: 1234,
-        calculationRequestId: 123,
-        calculationDate: '2024-03-05T10:30:00',
-        calculatedByUsername: 'user1',
-        calculatedByDisplayName: 'User One',
-        calculationType: 'CALCULATED',
-        calculationStatus: 'PRELIMINARY',
-        calculationReference: '',
-        usePreviouslyRecordedSLEDIfFound: false,
-      },
-      dates: [
-        { date: '2018-11-05', type: 'SLED', description: 'Sentence and licence expiry date', hints: [] },
-        {
-          date: dayjs().add(7, 'day').format('YYYY-MM-DD'),
-          type: 'CRD',
-          description: 'Conditional release date',
-          hints: [{ text: 'Friday, 05 May 2017 when adjusted to a working day' }],
-        },
-        {
-          date: dayjs().add(3, 'day').format('YYYY-MM-DD'),
-          type: 'HDCED',
-          description: 'Home detention curfew eligibility date',
-          hints: [{ text: 'Wednesday, 28 December 2016 when adjusted to a working day' }],
-        },
-      ],
-    }
-    return stubFor({
-      request: {
-        method: 'GET',
-        urlPattern: '/calculate-release-dates/calculation/release-dates/123',
-      },
-      response: {
-        status: 200,
-        headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-        jsonBody: releaseDatesAndContext,
       },
     })
   },

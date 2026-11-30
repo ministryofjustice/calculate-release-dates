@@ -2,8 +2,8 @@ import type { Express } from 'express'
 import * as cheerio from 'cheerio'
 import request from 'supertest'
 import {
-  ReleaseDatesAndCalculationContext,
   AnalysedSentenceAndOffence,
+  DetailedCalculationResults,
 } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import PrisonerService from '../../services/prisonerService'
 import UserService from '../../services/userService'
@@ -163,8 +163,8 @@ const stubbedSentencesAndOffences = [
     offence: { offenceEndDate: '2021-02-03', offenceCode: '123', offenceDescription: 'Doing a crime' },
   } as AnalysedSentenceAndOffence,
 ]
-const stubbedReleaseDatesUsingCalcReqId: ReleaseDatesAndCalculationContext = {
-  calculation: {
+const stubbedReleaseDatesUsingCalcReqId: DetailedCalculationResults = {
+  context: {
     calculationRequestId: 51245,
     bookingId: 1201571,
     prisonerId: 'A8031DY',
@@ -185,26 +185,29 @@ const stubbedReleaseDatesUsingCalcReqId: ReleaseDatesAndCalculationContext = {
     calculatedByUsername: 'user1',
     calculatedByDisplayName: 'User One',
   },
-  dates: [
-    {
+  dates: {
+    SED: {
       type: 'SED',
       description: 'Sentence expiry date',
       date: '2021-02-03',
       hints: [],
     },
-    {
+    CRD: {
       type: 'CRD',
       description: 'Conditional release date',
       date: '2021-02-03',
       hints: [],
     },
-    {
+    HDCED: {
       type: 'HDCED',
       description: 'Home detention curfew eligibility date',
       date: '2021-10-03',
       hints: [],
     },
-  ],
+  },
+  allocatedTranches: [],
+  calculationOriginalData: {},
+  hasIndeterminateSentences: false,
 }
 
 let app: Express
@@ -256,7 +259,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffencesLocal)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
     viewReleaseDatesService.getAdjustmentsDtosForCalculation.mockResolvedValue([
       {
         person: 'A1234AA',
@@ -355,7 +358,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
     return request(app)
       .get('/view/A1234AA/calculation-summary/123456/printNotificationSlip?fromPage=view&pageType=offender')
       .expect(200)
@@ -390,7 +393,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
     return request(app)
       .get('/view/A1234AA/calculation-summary/123456/printNotificationSlip?fromPage=view&pageType=establishment')
       .expect(200)
@@ -421,7 +424,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
     return request(app)
       .get('/calculation/A1234AA/summary/123456/printNotificationSlip?fromPage=calculation')
       .expect(200)
@@ -446,7 +449,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
     return request(app)
       .get('/calculation/A1234AA/summary/123456/printNotificationSlip?fromPage=history')
       .expect(200)
@@ -468,8 +471,8 @@ describe('Print Notification slip controller tests', () => {
   })
 
   it('GET /calculation/:nomsId/summary/:calculationRequestId/printNotificationSlip?fromPage=view&pageType=offender should generate page without HDCED text', () => {
-    const stubbedReleaseDatesWithoutHDCED: ReleaseDatesAndCalculationContext = {
-      calculation: {
+    const stubbedReleaseDatesWithoutHDCED: DetailedCalculationResults = {
+      context: {
         calculationRequestId: 51245,
         bookingId: 1201571,
         prisonerId: 'A8031DY',
@@ -490,25 +493,28 @@ describe('Print Notification slip controller tests', () => {
         calculatedByUsername: 'user1',
         calculatedByDisplayName: 'User One',
       },
-      dates: [
-        {
+      dates: {
+        SED: {
           type: 'SED',
           description: 'Sentence expiry date',
           date: '2021-02-03',
           hints: [],
         },
-        {
+        CRD: {
           type: 'CRD',
           description: 'Conditional release date',
           date: '2021-02-03',
           hints: [],
         },
-      ],
+      },
+      allocatedTranches: [],
+      calculationOriginalData: {},
+      hasIndeterminateSentences: false,
     }
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesWithoutHDCED)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesWithoutHDCED)
     return request(app)
       .get('/calculation/A1234AA/summary/123456/printNotificationSlip?fromPage=view&pageType=offender')
       .expect(200)
@@ -518,6 +524,86 @@ describe('Print Notification slip controller tests', () => {
         const offenderHDCED = $('[data-qa="offender-hdced-text"]').first()
 
         expect(offenderHDCED.length).toStrictEqual(0)
+      })
+  })
+
+  it('GET /calculation/:nomsId/summary/:calculationRequestId/printNotificationSlip?fromPage=view&pageType=offender should generate page with approved dates', () => {
+    const stubbedReleaseDatesWithApprovedDates: DetailedCalculationResults = {
+      context: {
+        calculationRequestId: 51245,
+        bookingId: 1201571,
+        prisonerId: 'A8031DY',
+        calculationStatus: 'CONFIRMED',
+        calculationReference: 'fe1909af-c780-4b61-9ca3-a82678de5dca',
+        calculationReason: {
+          id: 8,
+          isOther: false,
+          displayName: 'A calculation reason',
+          useForApprovedDates: false,
+          requiresFurtherDetail: false,
+          isSecondCheck: false,
+        },
+        otherReasonDescription: '',
+        calculationDate: '2020-06-01',
+        calculationType: 'CALCULATED',
+        usePreviouslyRecordedSLEDIfFound: false,
+        calculatedByUsername: 'user1',
+        calculatedByDisplayName: 'User One',
+      },
+      dates: {
+        SED: {
+          type: 'SED',
+          description: 'Sentence expiry date',
+          date: '2021-02-03',
+          hints: [],
+        },
+        CRD: {
+          type: 'CRD',
+          description: 'Conditional release date',
+          date: '2021-02-03',
+          hints: [],
+        },
+      },
+      approvedDates: {
+        APD: {
+          type: 'APD',
+          description: 'Approved parole date',
+          date: '2022-02-03',
+          hints: [],
+        },
+        ROTL: {
+          type: 'ROTL',
+          description: 'Release on temporary licence',
+          date: '2022-02-04',
+          hints: [],
+        },
+        HDCAD: {
+          type: 'HDCAD',
+          description: 'Home detention curfew approved date',
+          date: '2022-02-05',
+          hints: [],
+        },
+      },
+      allocatedTranches: [],
+      calculationOriginalData: {},
+      hasIndeterminateSentences: false,
+    }
+    viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
+    viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
+    viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesWithApprovedDates)
+    return request(app)
+      .get('/calculation/A1234AA/summary/123456/printNotificationSlip?fromPage=view&pageType=offender')
+      .expect(200)
+      .expect('Content-Type', /html/)
+      .expect(res => {
+        const $ = cheerio.load(res.text)
+        expect($('[data-qa="APD-title"]').text().trim()).toStrictEqual('APD (Approved parole date)')
+        expect($('[data-qa="APD-date"]').text().trim()).toStrictEqual('03 February 2022')
+        expect($('[data-qa="ROTL-title"]').text().trim()).toStrictEqual('ROTL (Release on temporary licence)')
+        expect($('[data-qa="ROTL-date"]').text().trim()).toStrictEqual('04 February 2022')
+        expect($('[data-qa="HDCAD-title"]').text().trim()).toStrictEqual('HDCAD (Home detention curfew approved date)')
+        expect($('[data-qa="HDCAD-date"]').text().trim()).toStrictEqual('05 February 2022')
       })
   })
 
@@ -545,7 +631,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffencesLocal)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
     return request(app)
       .get('/calculation/A1234AA/summary/123456/printNotificationSlip?fromPage=calculation')
       .expect(200)
@@ -583,7 +669,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffencesLocal)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqId)
     return request(app)
       .get('/calculation/A1234AA/summary/123456/printNotificationSlip?fromPage=calculation')
       .expect(200)
@@ -598,8 +684,8 @@ describe('Print Notification slip controller tests', () => {
   })
 
   it('GET /calculation/:nomsId/summary/:calculationRequestId/printNotificationSlip?fromPage=calculation&pageType=offender should generate correct content for Offender Name, Agency Name, keyDates and Adjustments', () => {
-    const stubbedNoReleaseDates: ReleaseDatesAndCalculationContext = {
-      calculation: {
+    const stubbedNoReleaseDates: DetailedCalculationResults = {
+      context: {
         calculationRequestId: 51245,
         bookingId: 1201571,
         prisonerId: 'A8031DY',
@@ -620,7 +706,10 @@ describe('Print Notification slip controller tests', () => {
         calculatedByUsername: 'user1',
         calculatedByDisplayName: 'User One',
       },
-      dates: [],
+      dates: {},
+      allocatedTranches: [],
+      calculationOriginalData: {},
+      hasIndeterminateSentences: false,
     }
     const stubbedNoAdjustments = {
       sentenceAdjustments: [],
@@ -636,7 +725,7 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedNoPrisonPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedNoAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedNoReleaseDates)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedNoReleaseDates)
     viewReleaseDatesService.getAdjustmentsDtosForCalculation.mockResolvedValue([])
 
     return request(app)
@@ -708,8 +797,8 @@ describe('Print Notification slip controller tests', () => {
       sentenceDetail: {} as PrisonApiSentenceDetail,
       assignedLivingUnit: {} as PrisonAPIAssignedLivingUnit,
     } as PrisonApiPrisoner
-    const stubbedReleaseDatesUsingCalcReqIdLocal: ReleaseDatesAndCalculationContext = {
-      calculation: {
+    const stubbedReleaseDatesUsingCalcReqIdLocal: DetailedCalculationResults = {
+      context: {
         calculationRequestId: 51245,
         bookingId: 1201571,
         prisonerId: 'A8031DY',
@@ -730,31 +819,34 @@ describe('Print Notification slip controller tests', () => {
         calculatedByUsername: 'user1',
         calculatedByDisplayName: 'User One',
       },
-      dates: [
-        {
+      dates: {
+        LTD: {
           type: 'LTD',
           description: 'Late transfer date',
           date: '2022-02-03',
           hints: [],
         },
-        {
+        ETD: {
           type: 'ETD',
           description: 'Early transfer date',
           date: '2021-02-03',
           hints: [],
         },
-        {
+        MTD: {
           type: 'MTD',
           description: 'Mid transfer date',
           date: '2021-10-03',
           hints: [],
         },
-      ],
+      },
+      allocatedTranches: [],
+      calculationOriginalData: {},
+      hasIndeterminateSentences: false,
     }
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedNoPrisonPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffencesLocal)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedNoAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(stubbedReleaseDatesUsingCalcReqIdLocal)
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(stubbedReleaseDatesUsingCalcReqIdLocal)
     return request(app)
       .get('/calculation/A1234AA/summary/123456/printNotificationSlip?fromPage=calculation')
       .expect(200)
@@ -821,9 +913,9 @@ describe('Print Notification slip controller tests', () => {
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffencesLocal)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedAdjustments)
-    calculateReleaseDatesService.getReleaseDatesForACalcReqId.mockResolvedValue(
+    calculateReleaseDatesService.getDetailedCalculationResults.mockResolvedValue(
       Object.assign(stubbedReleaseDatesUsingCalcReqId, {
-        calculation: {
+        context: {
           calculationReason: null,
         },
       }),
