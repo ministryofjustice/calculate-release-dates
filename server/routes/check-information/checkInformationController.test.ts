@@ -1315,7 +1315,7 @@ describe('CheckInformationController', () => {
         })
     })
 
-    it('GET /calculation/:nomsId/check-information should display multiple grouped (Recalls) Validation Fix Source links', () => {
+    it('GET /calculation/:nomsId/check-information should display multiple grouped (Court Cases) Validation Fix Source links', () => {
       calculateReleaseDatesService.getUnsupportedSentenceOrCalculationMessages.mockResolvedValue(stubbedEmptyMessages)
       userInputService.isCalculationReasonSet.mockReturnValue(true)
 
