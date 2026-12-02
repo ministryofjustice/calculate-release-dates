@@ -7,13 +7,13 @@
 {% for error in validationErrors.messages %}
     {% if error.fixSource != null %}
         {% if error.fixSource === 'ADJUDICATIONS' %}
-            {% set adjudicationsErrors = [adjudicationsErrors, error.text + '<br>'] | join %}
+            {% set adjudicationsErrors = [adjudicationsErrors, '<li><p class="govuk-body">' + error.text + '</p></li><br>'] | join %}
         {% elseif error.fixSource === 'ADJUSTMENTS' %}
-            {% set adjustmentsErrors = [adjustmentsErrors, error.text + '<br>'] | join %}
+            {% set adjustmentsErrors = [adjustmentsErrors, '<li><p class="govuk-body">' + error.text + '</p></li><br>'] | join %}
         {% elseif error.fixSource === 'COURT_CASES' %}
-            {% set courtCasesErrors = [courtCasesErrors, error.text + '<br>'] | join %}
+            {% set courtCasesErrors = [courtCasesErrors, '<li><p class="govuk-body">' + error.text + '</p></li><br>'] | join %}
         {% elseif error.fixSource === 'RECALLS' %}
-            {% set recallsErrors = [recallsErrors, error.text + '<br>'] | join %}
+            {% set recallsErrors = [recallsErrors, '<li><p class="govuk-body">' + error.text + '</p></li><br>'] | join %}
         {% endif %}
     {% else %}
         {% set nomisErrorList = nomisErrorList + 1 %}
