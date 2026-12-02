@@ -2,7 +2,7 @@
 {% set adjustmentsErrors = '' %}
 {% set courtCasesErrors = '' %}
 {% set recallsErrors = '' %}
-{% set nomisErrors = '' %}
+{% set nomisErrorList = 0 %}
 
 {% for error in validationErrors.messages %}
     {% if error.fixSource != null %}
@@ -16,11 +16,7 @@
             {% set recallsErrors = [recallsErrors, error.text + '<br>'] | join %}
         {% endif %}
     {% else %}
-        {% if error.href %}
-            {% set nomisErrors = [nomisErrors, '<a href="{{ error.href }}">{{ error.html | safe if error.html else error.text }}</a>'] | join %}
-        {% else %}
-            {% set nomisErrors = [nomisErrors, '{{ error.html | safe if error.html else error.text | replace('\n', '<br>') | safe }}'] | join %}
-        {% endif %}
+        {% set nomisErrorList = nomisErrorList + 1 %}
     {% endif %}
 {% endfor %}
 
@@ -59,12 +55,21 @@
                    </li>
                 {% endif %}
 
-                {% if nomisErrors %}
-                   {{ nomisErrors | safe }}
-                   <li>
-                       <p class="govuk-body govuk-!-margin-bottom-0">Update these details in NOMIS and then <a href="">reload this page</a>.
-                       </p>
-                   </li>
+                {% if nomisErrorList|length %}
+                    {% for error in validationErrors.messages %}
+                        {% if error.fixSource == null %}
+                                    {% if error.href %}
+                                        <a href="{{ error.href }}">{{ error.html | safe if error.html else error.text }}</a>
+                                    {% else %}
+                                        {{ error.html | safe if error.html else error.text | replace('\n', '<br>') | safe }}
+                                    {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    <li>
+                        <p class="govuk-body govuk-!-margin-bottom-0">Update these details in NOMIS and then <a href="">reload this page</a>.
+                        </p>
+                    </li>
                 {% endif %}
 
             </p>
