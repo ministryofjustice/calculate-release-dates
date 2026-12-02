@@ -58,11 +58,15 @@
                 {% if nomisErrorList > 0 %}
                     {% for error in validationErrors.messages %}
                         {% if error.fixSource == null %}
-                            {% if error.href %}
-                                <a href="{{ error.href }}">{{ error.html | safe if error.html else error.text }}</a>
-                            {% else %}
-                                {{ error.html | safe if error.html else error.text | replace('\n', '<br>') | safe }}
-                            {% endif %}
+                            <li>
+                                <p class="govuk-body">
+                                    {% if error.href %}
+                                        <a href="{{ error.href }}">{{ error.html | safe if error.html else error.text }}</a>
+                                    {% else %}
+                                        {{ error.html | safe if error.html else error.text | replace('\n', '<br>') | safe }}
+                                    {% endif %}
+                                </p>
+                            </li>
                         {% endif %}
                     {% endfor %}
 
