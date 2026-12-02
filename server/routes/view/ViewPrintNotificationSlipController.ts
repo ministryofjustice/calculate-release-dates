@@ -26,21 +26,30 @@ export default class ViewPrintNotificationSlipController implements Controller {
     const [prisonerDetail, sentencesAndOffences, releaseDateAndCalcContext, adjustmentsDtos] = await Promise.all([
       this.viewReleaseDatesService.getPrisonerDetail(calculationRequestId, username),
       this.viewReleaseDatesService.getSentencesAndOffences(calculationRequestId, username),
-      this.calculateReleaseDatesService.getReleaseDatesForACalcReqId(calculationRequestId, username),
+      this.calculateReleaseDatesService.getDetailedCalculationResults(calculationRequestId, username),
       this.viewReleaseDatesService.getAdjustmentsDtosForCalculation(calculationRequestId, username),
     ])
 
     const hasDTOSentence = sentencesAndOffences.some(sentence => SentenceTypes.isSentenceDto(sentence))
     const hasOnlyDTOSentences = sentencesAndOffences.every(sentence => SentenceTypes.isSentenceDto(sentence))
-    const datesArray = Object.values(releaseDateAndCalcContext.dates)
+    let datesAndApprovedDates
+    if (releaseDateAndCalcContext.approvedDates) {
+      datesAndApprovedDates = [
+        ...Object.values(releaseDateAndCalcContext.dates),
+        ...Object.values(releaseDateAndCalcContext.approvedDates),
+      ]
+    } else {
+      datesAndApprovedDates = Object.values(releaseDateAndCalcContext.dates)
+    }
+    const datesArray = datesAndApprovedDates
       .filter(
         dateObject => dateObject && dateObject.date && getFilteredListOfDatesForDisplayOnly().includes(dateObject.type),
       )
       .map(dateObject => ({ code: dateObject.type, description: dateObject.description, date: dateObject.date }))
 
     const reasonForCalculation =
-      releaseDateAndCalcContext.calculation.calculationReason != null
-        ? releaseDateAndCalcContext.calculation.calculationReason.displayName
+      releaseDateAndCalcContext.context.calculationReason != null
+        ? releaseDateAndCalcContext.context.calculationReason.displayName
         : 'Not specified'
 
     res.render(
@@ -63,7 +72,7 @@ export default class ViewPrintNotificationSlipController implements Controller {
         ),
         calculationRequestId,
         nomsId,
-        releaseDateAndCalcContext.calculation.calculationDate,
+        releaseDateAndCalcContext.context.calculationDate,
         datesArray,
         fromPage,
         pageType,

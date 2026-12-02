@@ -38,7 +38,6 @@ export type DetailedDate = Api.DetailedDate
 export type LatestCalculation = Api.LatestCalculation
 export type DateTypeDefinition = Api.DateTypeDefinition
 export type NomisCalculationSummary = Api.NomisCalculationSummary
-export type ReleaseDatesAndCalculationContext = Api.ReleaseDatesAndCalculationContext
 export type SentenceAndOffenceWithReleaseArrangements = Api.SentenceAndOffenceWithReleaseArrangements
 export type OffenderOffence = Api.OffenderOffence
 export type SupportedValidationResponse = Api.SupportedValidationResponse
