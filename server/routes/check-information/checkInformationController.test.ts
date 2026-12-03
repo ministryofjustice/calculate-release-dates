@@ -21,12 +21,13 @@ import {
 } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import CheckInformationService from '../../services/checkInformationService'
 import UserInputService from '../../services/userInputService'
-import { ErrorMessageType, FixSource } from '../../types/ErrorMessages'
+import { ErrorMessageType } from '../../types/ErrorMessages'
 import SentenceAndOffenceViewModel from '../../models/SentenceAndOffenceViewModel'
 import trimHtml from '../testutils/testUtils'
 import { FullPageError } from '../../types/FullPageError'
 import { CcrdServiceDefinitions } from '../../@types/courtCasesReleaseDatesApi/types'
 import CourtCasesReleaseDatesService from '../../services/courtCasesReleaseDatesService'
+import { FixSource } from '../../types/ErrorMessage'
 
 jest.mock('../../services/calculateReleaseDatesService')
 jest.mock('../../services/prisonerService')
@@ -1208,10 +1209,12 @@ describe('CheckInformationController', () => {
         stubbedReturnToCustodyDate,
         {
           messages: [
-            { text: 'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.' },
+            {
+              text: 'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.',
+              fixSource: FixSource.ADJUSTMENTS,
+            },
           ],
           messageType: ErrorMessageType.VALIDATION,
-          fixSources: [FixSource.ADJUSTMENTS],
         },
         [],
         serviceDefinitionsNoThingsToDo,
@@ -1246,10 +1249,12 @@ describe('CheckInformationController', () => {
         stubbedReturnToCustodyDate,
         {
           messages: [
-            { text: 'The from date for Additional days awarded (ADA) should be the date of the adjudication hearing.' },
+            {
+              text: 'The from date for Additional days awarded (ADA) should be the date of the adjudication hearing.',
+              fixSource: FixSource.ADJUDICATIONS,
+            },
           ],
           messageType: ErrorMessageType.VALIDATION,
-          fixSources: [FixSource.ADJUDICATIONS],
         },
         [],
         serviceDefinitionsNoThingsToDo,
@@ -1286,10 +1291,10 @@ describe('CheckInformationController', () => {
           messages: [
             {
               text: 'Sentence starting on 2019-12-12 in Court case CASE001 at Court 1 for offence Rape of a minor must include a fine amount',
+              fixSource: FixSource.COURT_CASES,
             },
           ],
           messageType: ErrorMessageType.VALIDATION,
-          fixSources: [FixSource.COURT_CASES],
         },
         [],
         serviceDefinitionsNoThingsToDo,
@@ -1310,7 +1315,7 @@ describe('CheckInformationController', () => {
         })
     })
 
-    it('GET /calculation/:nomsId/check-information should display A_FINE_SENTENCE_MISSING_FINE_AMOUNT (Court Cases) Validation Fix Source link', () => {
+    it('GET /calculation/:nomsId/check-information should display multiple grouped (Court Cases) Validation Fix Source links', () => {
       calculateReleaseDatesService.getUnsupportedSentenceOrCalculationMessages.mockResolvedValue(stubbedEmptyMessages)
       userInputService.isCalculationReasonSet.mockReturnValue(true)
 
@@ -1326,10 +1331,14 @@ describe('CheckInformationController', () => {
           messages: [
             {
               text: 'Sentence starting on 2019-12-12 in Court case CASE001 at Court 1 for offence Rape of a minor must include a fine amount',
+              fixSource: FixSource.COURT_CASES,
+            },
+            {
+              text: 'The sentence type for Court case CASE001 at Court 1  for offence Rape of a minor is invalid for the sentence date 2019-12-12 entered.',
+              fixSource: FixSource.COURT_CASES,
             },
           ],
           messageType: ErrorMessageType.VALIDATION,
-          fixSources: [FixSource.COURT_CASES],
         },
         [],
         serviceDefinitionsNoThingsToDo,
@@ -1341,7 +1350,8 @@ describe('CheckInformationController', () => {
         .expect('Content-Type', /html/)
         .expect(res => {
           expect(res.text).toContain(
-            'Sentence starting on 2019-12-12 in Court case CASE001 at Court 1 for offence Rape of a minor must include a fine amount',
+            'Sentence starting on 2019-12-12 in Court case CASE001 at Court 1 for offence Rape of a minor must include a fine amount' +
+              '<br>The sentence type for Court case CASE001 at Court 1  for offence Rape of a minor is invalid for the sentence date 2019-12-12 entered.',
           )
           expect(res.text).toContain(
             'Update these details in the <a href="http://localhost:8002/AB1234AB">Court cases tab</a>',
@@ -1366,10 +1376,10 @@ describe('CheckInformationController', () => {
           messages: [
             {
               text: 'The fixed term recalls in this calculation must all be the same, either 14, 28 or 56 days.',
+              fixSource: FixSource.RECALLS,
             },
           ],
           messageType: ErrorMessageType.VALIDATION,
-          fixSources: [FixSource.RECALLS],
         },
         [],
         serviceDefinitionsNoThingsToDo,
@@ -1387,6 +1397,115 @@ describe('CheckInformationController', () => {
             'Update these details in the <a href="http://localhost:8002/AB1234AB">Recalls tab</a>',
           )
           expect(res.text).not.toContain('Update these details in NOMIS')
+        })
+    })
+
+    it('GET /calculation/:nomsId/check-information should display multiple grouped (Recalls) Validation Fix Source links', () => {
+      calculateReleaseDatesService.getUnsupportedSentenceOrCalculationMessages.mockResolvedValue(stubbedEmptyMessages)
+      userInputService.isCalculationReasonSet.mockReturnValue(true)
+
+      const model = new SentenceAndOffenceViewModel(
+        stubbedPrisonerData,
+        stubbedUserInput,
+        stubbedSentencesAndOffences,
+        false,
+        true,
+        false,
+        stubbedReturnToCustodyDate,
+        {
+          messages: [
+            {
+              text: 'The fixed term recalls in this calculation must all be the same, either 14, 28 or 56 days.',
+              fixSource: FixSource.RECALLS,
+            },
+            {
+              text: 'A 14-day fixed term recall has been selected. Based on the sentence information, this should be a 28-day fixed term recall.',
+              fixSource: FixSource.RECALLS,
+            },
+          ],
+          messageType: ErrorMessageType.VALIDATION,
+        },
+        [],
+        serviceDefinitionsNoThingsToDo,
+      )
+      checkInformationService.checkInformation.mockResolvedValue(model)
+      return request(app)
+        .get('/calculation/AB1234AB/check-information')
+        .expect(200)
+        .expect('Content-Type', /html/)
+        .expect(res => {
+          expect(res.text).toContain(
+            'The fixed term recalls in this calculation must all be the same, either 14, 28 or 56 days.' +
+              '<br>A 14-day fixed term recall has been selected. Based on the sentence information, this should be a 28-day fixed term recall.',
+          )
+          expect(res.text).toContain(
+            'Update these details in the <a href="http://localhost:8002/AB1234AB">Recalls tab</a>',
+          )
+          expect(res.text).not.toContain('Update these details in NOMIS')
+        })
+    })
+
+    it('GET /calculation/:nomsId/check-information should display multiple grouped (Adjustments, Recalls and NOMIS) Validation Fix Source links', () => {
+      calculateReleaseDatesService.getUnsupportedSentenceOrCalculationMessages.mockResolvedValue(stubbedEmptyMessages)
+      userInputService.isCalculationReasonSet.mockReturnValue(true)
+
+      const model = new SentenceAndOffenceViewModel(
+        stubbedPrisonerData,
+        stubbedUserInput,
+        stubbedSentencesAndOffences,
+        false,
+        true,
+        false,
+        stubbedReturnToCustodyDate,
+        {
+          messages: [
+            {
+              text: 'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.',
+              fixSource: FixSource.ADJUSTMENTS,
+            },
+            {
+              text: 'Some other validation message as there is currently only one Adjustments related error message.',
+              fixSource: FixSource.ADJUSTMENTS,
+            },
+            {
+              text: 'A 14-day fixed term recall has been selected. Based on the sentence information, this should be a 28-day fixed term recall.',
+              fixSource: FixSource.RECALLS,
+            },
+            {
+              text: 'A return to custody date must be entered for a fixed term recall sentence.',
+              fixSource: FixSource.RECALLS,
+            },
+            {
+              text: 'This is a NOMIS related error message',
+            },
+          ],
+          messageType: ErrorMessageType.VALIDATION,
+        },
+        [],
+        serviceDefinitionsNoThingsToDo,
+      )
+      checkInformationService.checkInformation.mockResolvedValue(model)
+      return request(app)
+        .get('/calculation/AB1234AB/check-information')
+        .expect(200)
+        .expect('Content-Type', /html/)
+        .expect(res => {
+          expect(res.text).toContain(
+            'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.' +
+              '<br>Some other validation message as there is currently only one Adjustments related error message.',
+          )
+          expect(res.text).toContain(
+            'Update these details in the <a href="http://localhost:8002/AB1234AB">Adjustments tab</a>',
+          )
+          expect(res.text).toContain(
+            'A 14-day fixed term recall has been selected. Based on the sentence information, this should be a 28-day fixed term recall.' +
+              '<br>A return to custody date must be entered for a fixed term recall sentence.',
+          )
+          expect(res.text).toContain(
+            'Update these details in the <a href="http://localhost:8002/AB1234AB">Recalls tab</a>',
+          )
+          expect(res.text).toContain('This is a NOMIS related error message')
+          expect(res.text).toContain('Update these details in NOMIS and then')
         })
     })
   })
