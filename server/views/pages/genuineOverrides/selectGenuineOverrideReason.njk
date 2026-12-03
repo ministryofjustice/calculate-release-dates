@@ -8,7 +8,7 @@
 {% from "govuk/components/textarea/macro.njk" import govukTextarea %}
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
 
-{% set pageTitle = applicationName + " - Select why the dates are incorrect" %}
+{% set pageTitle = applicationName + " - Select why the dates need changing" %}
 {% set pageId = "genuine-override-reason" %}
 
 {% block beforeContent %}
@@ -75,7 +75,7 @@
                     name: 'reason',
                     fieldset: {
                         legend: {
-                            text: "Select why the dates are incorrect",
+                            text: "Select why the dates need changing",
                             isPageHeading: true,
                             classes: "govuk-fieldset__legend--xl"
                         }
