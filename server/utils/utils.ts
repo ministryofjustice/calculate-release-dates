@@ -144,25 +144,25 @@ export const convertValidationToErrorMessages = (validationMessages: ValidationM
 }
 
 export const groupedFixSourceMessages = (validationMessages: ValidationMessage[]): Map<FixSource, ErrorMessage[]> => {
-  const groups = validationMessages.reduce<Record<FixSource, ErrorMessage[]>>(
-    (acc, vm) => {
-      const key = FixSource[vm.fixSource!]
-      if (!acc[key]) {
-        acc[key] = []
-      }
-      acc[key].push({
-        text: vm.message,
-      })
-      return acc
-    },
-    {} as Record<FixSource, ErrorMessage[]>,
-  )
+  const groupedFSMessages = new Map<FixSource, ErrorMessage[]>()
 
-  for (const [fs, vms] of Object.entries(groups)) {
-    console.log('Something')
-  }
+  Object.entries(
+    validationMessages.reduce<Record<FixSource, ErrorMessage[]>>(
+      (acc, vm) => {
+        const key = FixSource[vm.fixSource!]
+        if (!acc[key]) {
+          acc[key] = []
+        }
+        acc[key].push({
+          text: vm.message,
+        })
+        return acc
+      },
+      {} as Record<FixSource, ErrorMessage[]>,
+    ),
+  ).forEach(([fs, ems]) => groupedFSMessages.set(fs as FixSource, ems))
 
-  return new Map<FixSource, ErrorMessage[]>()
+  return groupedFSMessages
 }
 
 export const featureTogglesToConfigItems = (): ConfigItem[] => {
