@@ -14,7 +14,7 @@ import {
   PrisonApiPrisoner,
   PrisonApiSentenceDetail,
 } from '../@types/prisonApi/prisonClientTypes'
-import { ErrorMessageType } from '../types/ErrorMessages'
+import { ErrorMessageType, FixSource } from '../types/ErrorMessages'
 import { CcrdServiceDefinitions } from '../@types/courtCasesReleaseDatesApi/types'
 
 jest.mock('./calculateReleaseDatesService')
@@ -244,7 +244,8 @@ describe('checkInformationService', () => {
     expect(model.isUnsupported).toBe(false)
     expect(model.validationErrors).toStrictEqual({
       messageType: ErrorMessageType.VALIDATION,
-      messages: [{ text: 'Missing dates', fixSource: undefined }],
+      messages: [{ text: 'Missing dates' }],
+      fixSources: new Map(),
     })
     expect(telemetry.trackEvent).toHaveBeenCalledWith('validation-failures-requiring-fix', {
       count: 1,
@@ -279,7 +280,8 @@ describe('checkInformationService', () => {
 
     expect(model.validationErrors).toStrictEqual({
       messageType: ErrorMessageType.VALIDATION,
-      messages: [{ text: 'Missing dates', fixSource: undefined }],
+      messages: [{ text: 'Missing dates' }],
+      fixSources: new Map(),
     })
     expect(telemetry.trackEvent).toHaveBeenCalledWith('validation-failures-requiring-fix', {
       count: 1,

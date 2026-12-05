@@ -4,7 +4,7 @@ import { AdjustmentDuration } from '../@types/calculateReleaseDates/rulesWithExt
 import config from '../config'
 import { getFilteredListOfDatesForDisplayOnly } from '../views/pages/components/calculation-summary-dates-card/CalculationSummaryDatesCardModel'
 import { ConfigItem, ValidationMessage } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
-import { ErrorMessages, ErrorMessageType } from '../types/ErrorMessages'
+import { ErrorMessages, ErrorMessageType, FixSource } from '../types/ErrorMessages'
 import ErrorMessage from '../types/ErrorMessage'
 
 export const capitaliseName = (name?: string): string => {
@@ -131,13 +131,38 @@ export const convertValidationToErrorMessages = (validationMessages: ValidationM
   }
   return {
     messageType: ErrorMessageType[validationMessages[0].type],
-    messages: validationMessages.map(m => {
-      if (m.contentType === 'HTML') {
-        return { html: m.message, fixSource: m.fixSource } as ErrorMessage
-      }
-      return { text: m.message, fixSource: m.fixSource } as ErrorMessage
-    }),
+    messages: validationMessages
+      .filter(f => !f.fixSource)
+      .map(m => {
+        if (m.contentType === 'HTML') {
+          return { html: m.message } as ErrorMessage
+        }
+        return { text: m.message } as ErrorMessage
+      }),
+    fixSources: groupedFixSourceMessages(validationMessages.filter(f => f.fixSource)),
   }
+}
+
+export const groupedFixSourceMessages = (validationMessages: ValidationMessage[]): Map<FixSource, ErrorMessage[]> => {
+  const groups = validationMessages.reduce<Record<FixSource, ErrorMessage[]>>(
+    (acc, vm) => {
+      const key = FixSource[vm.fixSource!]
+      if (!acc[key]) {
+        acc[key] = []
+      }
+      acc[key].push({
+        text: vm.message,
+      })
+      return acc
+    },
+    {} as Record<FixSource, ErrorMessage[]>,
+  )
+
+  for (const [fs, vms] of Object.entries(groups)) {
+    console.log('Something')
+  }
+
+  return new Map<FixSource, ErrorMessage[]>()
 }
 
 export const featureTogglesToConfigItems = (): ConfigItem[] => {
