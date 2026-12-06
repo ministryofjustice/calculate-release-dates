@@ -2,8 +2,8 @@ import ErrorMessage from './ErrorMessage'
 
 export interface ErrorMessages {
   messages: ErrorMessage[]
+  fixSources?: Map<FixSource, ErrorMessage[]>
   messageType?: ErrorMessageType
-  fixSources?: FixSource[]
 }
 
 export enum ErrorMessageType {
