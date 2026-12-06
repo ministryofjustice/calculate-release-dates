@@ -150,12 +150,14 @@ export const groupedFixSourceMessages = (validationMessages: ValidationMessage[]
     validationMessages.reduce<Record<FixSource, ErrorMessage[]>>(
       (acc, vm) => {
         const key = FixSource[vm.fixSource!]
-        if (!acc[key]) {
-          acc[key] = []
+        if (key) {
+          if (!acc[key]) {
+            acc[key] = []
+          }
+          acc[key].push({
+            text: vm.message,
+          })
         }
-        acc[key].push({
-          text: vm.message,
-        })
         return acc
       },
       {} as Record<FixSource, ErrorMessage[]>,
