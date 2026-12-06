@@ -5,8 +5,12 @@ import {
   sortDisplayableDates,
   featureTogglesToConfigItems,
   removeTags,
+  groupedFixSourceMessages,
 } from './utils'
 import config from '../config'
+import { ErrorMessageType, FixSource } from '../types/ErrorMessages'
+import ErrorMessage from '../types/ErrorMessage'
+import { ValidationMessage, ValidationMessageContentType } from '../@types/calculateReleaseDates/generated/types.gen'
 
 describe('capitalise name', () => {
   it.each([
@@ -115,5 +119,64 @@ describe('removeTags', () => {
 
   it('leaves plain text untouched', () => {
     expect(removeTags('No tags here')).toBe('No tags here')
+  })
+})
+
+describe('groupedFixSourceMessages', () => {
+  const validationMessages: ValidationMessage[] = [
+    {
+      code: 'ADJUSTMENT_AFTER_RELEASE_ADA',
+      arguments: new Array<string>(),
+      message: 'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.',
+      type: 'VALIDATION',
+      calculationUnsupported: false,
+      contentType: 'PLAIN_TEXT',
+      fixSource: 'ADJUDICATIONS',
+    },
+    {
+      code: 'ADJUSTMENT_AFTER_RELEASE_RADA',
+      arguments: new Array<string>(),
+      message:
+        'The from date for Restored additional days awarded (RADA) must be the date the additional days were remitted.',
+      type: 'VALIDATION',
+      calculationUnsupported: false,
+      contentType: 'PLAIN_TEXT',
+      fixSource: 'ADJUDICATIONS',
+    },
+    {
+      code: 'ADJUSTMENT_FUTURE_DATED_UAL',
+      arguments: new Array<string>(),
+      message: 'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.',
+      type: 'VALIDATION',
+      calculationUnsupported: false,
+      contentType: 'PLAIN_TEXT',
+      fixSource: 'ADJUSTMENTS',
+    },
+    {
+      code: 'A_FINE_SENTENCE_MISSING_FINE_AMOUNT',
+      arguments: new Array<string>(),
+      message:
+        'Sentence starting on 2019-12-12 in Court case CASE001 at Court 1 for offence Rape of a minor must include a fine amount',
+      type: 'VALIDATION',
+      calculationUnsupported: false,
+      contentType: 'PLAIN_TEXT',
+      fixSource: 'COURT_CASES',
+    },
+    {
+      code: 'EDS18_EDS21_EDSU18_SENTENCE_TYPE_INCORRECT',
+      arguments: new Array<string>(),
+      message:
+        'The sentence type for Court case CASE001 at Court 1  for offence Rape of a minor is invalid for the sentence date 2019-12-12 entered.',
+      type: 'VALIDATION',
+      calculationUnsupported: false,
+      contentType: 'PLAIN_TEXT',
+      fixSource: 'COURT_CASES',
+    },
+  ]
+
+  const result = groupedFixSourceMessages(validationMessages)
+
+  it('ensures validation messages are grouped according to fix source', () => {
+    expect(result.size).toBe(3)
   })
 })
