@@ -14,7 +14,7 @@ import {
   PrisonApiPrisoner,
   PrisonApiSentenceDetail,
 } from '../@types/prisonApi/prisonClientTypes'
-import { ErrorMessageType, FixSource } from '../types/ErrorMessages'
+import { ErrorMessageType } from '../types/ErrorMessages'
 import { CcrdServiceDefinitions } from '../@types/courtCasesReleaseDatesApi/types'
 
 jest.mock('./calculateReleaseDatesService')
