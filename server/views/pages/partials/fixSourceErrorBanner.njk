@@ -35,6 +35,14 @@
                 href: model.getRecallsTabUrl()
             }
         )%}
+    {% else %}
+        {% set rows = rows.concat(errorMessages) %}
+        {% set rows = rows.concat(
+            {
+                text: 'Update these details in the ' + fixSource + ' tab',
+                href: '#'
+            }
+        )%}
     {% endif %}
 {% endfor %}
 
