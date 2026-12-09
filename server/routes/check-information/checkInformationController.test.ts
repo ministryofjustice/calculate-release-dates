@@ -1529,6 +1529,52 @@ describe('CheckInformationController', () => {
           expect(res.text).toContain('Update these details in NOMIS and then')
         })
     })
+
+    it('GET /calculation/:nomsId/check-information should display unknown FixSource error messages', () => {
+      calculateReleaseDatesService.getUnsupportedSentenceOrCalculationMessages.mockResolvedValue(stubbedEmptyMessages)
+      userInputService.isCalculationReasonSet.mockReturnValue(true)
+
+      const fixSources = new Map<FixSource, ErrorMessage[]>()
+      fixSources.set(null, [
+        {
+          text: 'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.',
+        },
+        {
+          text: 'Some other validation message as there is currently only one Adjustments related error message.',
+        },
+      ])
+
+      const model = new SentenceAndOffenceViewModel(
+        stubbedPrisonerData,
+        stubbedUserInput,
+        stubbedSentencesAndOffences,
+        false,
+        true,
+        false,
+        stubbedReturnToCustodyDate,
+        {
+          messages: [],
+          messageType: ErrorMessageType.VALIDATION,
+          fixSources,
+        },
+        [],
+        serviceDefinitionsNoThingsToDo,
+      )
+      checkInformationService.checkInformation.mockResolvedValue(model)
+      return request(app)
+        .get('/calculation/AB1234AB/check-information')
+        .expect(200)
+        .expect('Content-Type', /html/)
+        .expect(res => {
+          expect(res.text).toContain(
+            'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.',
+          )
+          expect(res.text).toContain(
+            'Some other validation message as there is currently only one Adjustments related error message.',
+          )
+          expect(res.text).toContain('Update these details in the null tab')
+        })
+    })
   })
 
   describe('POST', () => {
