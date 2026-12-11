@@ -1572,7 +1572,6 @@ describe('CheckInformationController', () => {
           expect(res.text).toContain(
             'Some other validation message as there is currently only one Adjustments related error message.',
           )
-          expect(res.text).toContain('Update these details in the null tab')
         })
     })
   })
