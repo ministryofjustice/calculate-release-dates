@@ -131,14 +131,40 @@ export const convertValidationToErrorMessages = (validationMessages: ValidationM
   }
   return {
     messageType: ErrorMessageType[validationMessages[0].type],
-    messages: validationMessages.map(m => {
-      if (m.contentType === 'HTML') {
-        return { html: m.message } as ErrorMessage
-      }
-      return { text: m.message } as ErrorMessage
-    }),
-    fixSources: [...new Set<FixSource>(validationMessages.filter(f => f.fixSource).map(f => FixSource[f.fixSource!]))],
+    messages: validationMessages
+      .filter(f => !f.fixSource)
+      .map(m => {
+        if (m.contentType === 'HTML') {
+          return { html: m.message } as ErrorMessage
+        }
+        return { text: m.message } as ErrorMessage
+      }),
+    fixSources: groupedFixSourceMessages(validationMessages.filter(f => f.fixSource)),
   }
+}
+
+export const groupedFixSourceMessages = (validationMessages: ValidationMessage[]): Map<FixSource, ErrorMessage[]> => {
+  const groupedFSMessages = new Map<FixSource, ErrorMessage[]>()
+
+  Object.entries(
+    validationMessages.reduce<Record<FixSource, ErrorMessage[]>>(
+      (acc, vm) => {
+        const key = FixSource[vm.fixSource!]
+        if (key) {
+          if (!acc[key]) {
+            acc[key] = []
+          }
+          acc[key].push({
+            text: vm.message,
+          })
+        }
+        return acc
+      },
+      {} as Record<FixSource, ErrorMessage[]>,
+    ),
+  ).forEach(([fs, ems]) => groupedFSMessages.set(fs as FixSource, ems))
+
+  return groupedFSMessages
 }
 
 export const featureTogglesToConfigItems = (): ConfigItem[] => {

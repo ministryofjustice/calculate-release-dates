@@ -20,6 +20,7 @@
 
 {% block content %}
     {% set validationErrors = model.validationErrors %}
+    {% include "../partials/fixSourceErrorBanner.njk" %}
     {% include "../partials/customErrorBanner.njk" %}
     {% include "../partials/multipleOffencesBanner.njk" %}
         <div class="govuk-grid-row">

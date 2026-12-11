@@ -1,0 +1,52 @@
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set rows = [] %}
+
+{% for fixSource, errorMessages in validationErrors.fixSources %}
+    {% if fixSource === 'ADJUSTMENTS' %}
+        {% set rows = rows.concat(errorMessages) %}
+        {% set rows = rows.concat(
+            {
+                text: 'Update these details in the Adjustments tab',
+                href: model.getAdjustmentsTabUrl()
+            }
+        )%}
+    {% elseif fixSource === 'ADJUDICATIONS' %}
+        {% set rows = rows.concat(errorMessages) %}
+        {% set rows = rows.concat(
+            {
+                text: 'Update these details in Adjudications',
+                href: manageAdjudicationsUrl + '/adjudication-history/' + model.prisonerDetail.offenderNo
+            }
+        )%}
+    {% elseif fixSource === 'COURT_CASES' %}
+        {% set rows = rows.concat(errorMessages) %}
+        {% set rows = rows.concat(
+            {
+                text: 'Update these details in the Court cases tab',
+                href: model.getCourtCasesTabUrl()
+            }
+        )%}
+    {% elseif fixSource === 'RECALLS' %}
+        {% set rows = rows.concat(errorMessages) %}
+        {% set rows = rows.concat(
+            {
+                text: 'Update these details in the Recalls tab',
+                href: model.getRecallsTabUrl()
+            }
+        )%}
+    {% else %}
+        {% set rows = rows.concat(errorMessages) %}
+    {% endif %}
+{% endfor %}
+
+{% if rows.length > 0 %}
+    <div class="govuk-grid-row">
+     <div class="govuk-grid-column-full">
+       {{ govukErrorSummary({
+         titleText: "There is a problem",
+         errorList: rows
+       }) }}
+     </div>
+    </div>
+{% endif %}
