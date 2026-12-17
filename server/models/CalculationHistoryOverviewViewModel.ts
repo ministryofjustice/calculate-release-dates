@@ -1,10 +1,10 @@
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import PrisonerContextViewModel from './PrisonerContextViewModel'
 import {
   HistoricCalculationSummaryPage,
   SecondCheckDetails,
 } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import { CalculationSummaryDatesPanelModel } from '../views/pages/components/calculation-summary-dates-card/CalculationSummaryDatesCardModel'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 type PageItems = { from: number; to: number }
 
@@ -18,7 +18,7 @@ export default class CalculationHistoryOverviewViewModel extends PrisonerContext
   public selectedCalculationIsLatest: boolean
 
   constructor(
-    public prisonerDetail: PrisonApiPrisoner,
+    public prisonerDetail: CrdsPrisonerDetails,
     public selectedCalculationSource: string,
     public selectedCalculationId: number,
     public calculationDate: string,

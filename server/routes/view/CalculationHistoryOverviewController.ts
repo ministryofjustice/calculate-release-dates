@@ -3,7 +3,6 @@ import { Controller } from '../controller'
 import PrisonerService from '../../services/prisonerService'
 import CalculateReleaseDatesService from '../../services/calculateReleaseDatesService'
 import CalculationHistoryOverviewViewModel from '../../models/CalculationHistoryOverviewViewModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import {
   DetailedCalculationResults,
   HistoricCalculationSummaryPage,
@@ -11,6 +10,7 @@ import {
 } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import config from '../../config'
 import { calculationSummaryDatesPanelModelFromCalculationSummaryViewModel } from '../../views/pages/components/calculation-summary-dates-card/CalculationSummaryDatesCardModel'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class CalculationHistoryOverviewController implements Controller {
   constructor(
@@ -53,7 +53,7 @@ export default class CalculationHistoryOverviewController implements Controller 
   }
 
   private createModelFromDetailedCalculationResults(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     detailedResults: DetailedCalculationResults,
     history: HistoricCalculationSummaryPage,
     source: string,
@@ -102,7 +102,7 @@ export default class CalculationHistoryOverviewController implements Controller 
   }
 
   private createModelFromNomisCalculationSummary(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     nomisCalculationSummary: NomisCalculationSummary,
     history: HistoricCalculationSummaryPage,
     source: string,

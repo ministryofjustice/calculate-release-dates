@@ -1,10 +1,10 @@
 import PrisonerContextViewModel from '../PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import { ValidationMessage } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class ManualEntryLandingPageViewModel extends PrisonerContextViewModel {
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     public hasIndeterminateSentences: boolean,
     public pageCancelRedirectUrl?: string,
     public validationMessages?: {

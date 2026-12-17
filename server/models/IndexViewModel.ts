@@ -3,14 +3,14 @@ import {
   LatestCalculationCardConfig,
 } from '@ministryofjustice/hmpps-court-cases-release-dates-design/hmpps/@types'
 import OptionalPrisonerContextViewModel from './OptionalPrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import { LatestCalculation } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import { CcrdServiceDefinitions } from '../@types/courtCasesReleaseDatesApi/types'
 import { CalculationHistoryModel } from './CalculationHistoryModel'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class IndexViewModel extends OptionalPrisonerContextViewModel {
   constructor(
-    prisonerDetail?: PrisonApiPrisoner,
+    prisonerDetail?: CrdsPrisonerDetails,
     public calculationHistory?: CalculationHistoryModel[],
     public prisonId?: string,
     public allowBulkLoad?: boolean,
@@ -27,7 +27,7 @@ export default class IndexViewModel extends OptionalPrisonerContextViewModel {
 }
 
 export function indexViewModelForPrisoner(
-  prisonerDetail: PrisonApiPrisoner,
+  prisonerDetail: CrdsPrisonerDetails,
   calculationHistory: CalculationHistoryModel[],
   prisonId: string,
   allowBulkUpload: boolean,

@@ -7,7 +7,6 @@ import CalculateReleaseDatesService from '../../services/calculateReleaseDatesSe
 import { appWithAllRoutes, user } from '../testutils/appSetup'
 import SessionSetup from '../testutils/sessionSetup'
 import PrisonerService from '../../services/prisonerService'
-import { PrisonAPIAssignedLivingUnit, PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import { expectMiniProfile } from '../testutils/layoutExpectations'
 import { pedAdjustedByCrdAndBeforePrrdBreakdown } from '../../services/breakdownExamplesTestData'
 import {
@@ -17,6 +16,7 @@ import {
 import { ResultsWithBreakdownAndAdjustments } from '../../@types/calculateReleaseDates/rulesWithExtraAdjustments'
 import ReleaseDateWithAdjustments from '../../@types/calculateReleaseDates/releaseDateWithAdjustments'
 import { ManualEntrySelectedDate, ManualJourneySelectedDate } from '../../types/ManualJourney'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/calculateReleaseDatesService')
 jest.mock('../../services/prisonerService')
@@ -41,9 +41,9 @@ describe('CalculationSummaryController', () => {
     assignedLivingUnit: {
       agencyName: 'Foo Prison (HMP)',
       description: 'D-2-003',
-    } as PrisonAPIAssignedLivingUnit,
+    },
     imprisonmentStatusDescription: 'Serving Life Imprisonment',
-  } as PrisonApiPrisoner
+  } as CrdsPrisonerDetails
 
   const stubbedCalculationResults = {
     dates: {
@@ -150,10 +150,8 @@ describe('CalculationSummaryController', () => {
         offenderNo: stubbedPrisonerData.offenderNo,
         dateOfBirth: stubbedPrisonerData.dateOfBirth,
         assignedLivingUnit: {
-          agencyId: stubbedPrisonerData?.assignedLivingUnit?.agencyId,
           agencyName: stubbedPrisonerData?.assignedLivingUnit?.agencyName,
           description: stubbedPrisonerData?.assignedLivingUnit?.description,
-          locationId: stubbedPrisonerData?.assignedLivingUnit?.locationId,
         },
         alerts: [],
       },

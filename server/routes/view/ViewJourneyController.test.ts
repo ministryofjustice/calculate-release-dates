@@ -3,13 +3,9 @@ import type { Express } from 'express'
 import PrisonerService from '../../services/prisonerService'
 import UserService from '../../services/userService'
 import ViewReleaseDatesService from '../../services/viewReleaseDatesService'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiSentenceDetail,
-} from '../../@types/prisonApi/prisonClientTypes'
 import { BookingCalculation } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import { appWithAllRoutes } from '../testutils/appSetup'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/prisonerService')
 jest.mock('../../services/viewReleaseDatesService')
@@ -70,21 +66,11 @@ const stubbedPrisonerData = {
   imprisonmentStatusDescription: 'Serving Life Imprisonment',
   religion: 'Christian',
   agencyId: 'LEI',
-  sentenceDetail: {
-    sentenceStartDate: '12/12/2019',
-    additionalDaysAwarded: 4,
-    tariffDate: '12/12/2030',
-    releaseDate: '12/12/2028',
-    conditionalReleaseDate: '12/12/2025',
-    confirmedReleaseDate: '12/12/2026',
-    sentenceExpiryDate: '16/12/2030',
-    licenceExpiryDate: '16/12/2030',
-  } as PrisonApiSentenceDetail,
   assignedLivingUnit: {
     agencyName: 'Foo Prison (HMP)',
     description: 'D-2-003',
-  } as PrisonAPIAssignedLivingUnit,
-} as PrisonApiPrisoner
+  },
+} as CrdsPrisonerDetails
 
 const stubbedCalculationResults = {
   dates: {

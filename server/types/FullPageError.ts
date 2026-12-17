@@ -1,4 +1,4 @@
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export class FullPageError extends Error {
   errorKey!: FullPageErrorType
@@ -7,9 +7,9 @@ export class FullPageError extends Error {
 
   nomsId?: string
 
-  prisonerDetails?: PrisonApiPrisoner
+  prisonerDetails?: CrdsPrisonerDetails
 
-  static notInCaseLoadError(prisonerDetails?: PrisonApiPrisoner): FullPageError {
+  static notInCaseLoadError(prisonerDetails?: CrdsPrisonerDetails): FullPageError {
     const error = new FullPageError('Prisoner is not in caseload')
     error.errorKey = FullPageErrorType.NOT_IN_CASELOAD
     error.status = 404
@@ -25,7 +25,7 @@ export class FullPageError extends Error {
     return error
   }
 
-  static noCalculationSubmitted(nomsId: string, prisonerDetails: PrisonApiPrisoner): FullPageError {
+  static noCalculationSubmitted(nomsId: string, prisonerDetails: CrdsPrisonerDetails): FullPageError {
     const error = new FullPageError('Prisoner has no calculation submitted')
     error.errorKey = FullPageErrorType.NO_CALCULATION_SUBMITTED
     error.status = 404

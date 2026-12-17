@@ -1,9 +1,9 @@
 import PrisonerContextViewModel from './PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class PreviouslyRecordedSledModel extends PrisonerContextViewModel {
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     public previouslyRecordedSLED: string,
     public calculatedSLED: string,
     public cancelCalculationLink: string,

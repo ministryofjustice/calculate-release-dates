@@ -41,6 +41,7 @@ generic-service:
     AUDIT_SERVICE_NAME: "calculate-release-dates"
     SHOW_REVOCATION_DATE: "true"
     NEW_CALC_HISTORY_ENABLED: "true"
+    USE_PRISONER_SEARCH: "false"
 
   # Pre-existing kubernetes secrets to load as environment variables in the deployment.
   # namespace_secrets:

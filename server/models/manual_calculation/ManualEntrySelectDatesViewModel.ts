@@ -1,10 +1,10 @@
 import PrisonerContextViewModel from '../PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import { DateSelectConfiguration } from '../../services/manualEntryService'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class ManualEntrySelectDatesViewModel extends PrisonerContextViewModel {
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     public config: DateSelectConfiguration,
     public pageCancelRedirectUrl?: string,
     public insufficientDatesSelected?: boolean,

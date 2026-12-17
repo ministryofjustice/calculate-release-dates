@@ -9,13 +9,9 @@ import {
   ErsedEligibility,
   ValidationMessage,
 } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiSentenceDetail,
-} from '../@types/prisonApi/prisonClientTypes'
 import { ErrorMessageType } from '../types/ErrorMessages'
 import { CcrdServiceDefinitions } from '../@types/courtCasesReleaseDatesApi/types'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 jest.mock('./calculateReleaseDatesService')
 jest.mock('./prisonerService')
@@ -41,21 +37,11 @@ describe('checkInformationService', () => {
     imprisonmentStatusDescription: 'Serving Life Imprisonment',
     religion: 'Christian',
     agencyId: 'LEI',
-    sentenceDetail: {
-      sentenceStartDate: '12/12/2019',
-      additionalDaysAwarded: 4,
-      tariffDate: '12/12/2030',
-      releaseDate: '12/12/2028',
-      conditionalReleaseDate: '12/12/2025',
-      confirmedReleaseDate: '12/12/2026',
-      sentenceExpiryDate: '16/12/2030',
-      licenceExpiryDate: '16/12/2030',
-    } as PrisonApiSentenceDetail,
     assignedLivingUnit: {
       agencyName: 'Foo Prison (HMP)',
       description: 'D-2-003',
-    } as PrisonAPIAssignedLivingUnit,
-  } as PrisonApiPrisoner
+    },
+  } as CrdsPrisonerDetails
 
   const ftrSentence = {
     sentenceSequence: 3,

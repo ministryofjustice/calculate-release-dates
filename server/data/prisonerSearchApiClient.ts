@@ -1,6 +1,6 @@
 import { asSystem, AuthenticationClient, RestClient } from '@ministryofjustice/hmpps-rest-client'
 import config from '../config'
-import { Prisoner, PrisonerSearchCriteria } from '../@types/prisonerOffenderSearch/prisonerSearchClientTypes'
+import { PrisonerSearchPrisoner } from '../@types/prisonerOffenderSearch/prisonerSearchClientTypes'
 import logger from '../../logger'
 
 export default class PrisonerSearchApiClient extends RestClient {
@@ -8,13 +8,7 @@ export default class PrisonerSearchApiClient extends RestClient {
     super('Prisoner Search API', config.apis.prisonerSearch, logger, authenticationClient)
   }
 
-  searchPrisoners(username: string, prisonerSearchCriteria: PrisonerSearchCriteria): Promise<Prisoner[]> {
-    return this.post<Prisoner[]>(
-      {
-        path: '/prisoner-search/match-prisoners',
-        data: prisonerSearchCriteria,
-      },
-      asSystem(username),
-    )
+  async getPrisonerDetail(nomsId: string, username: string): Promise<PrisonerSearchPrisoner> {
+    return this.get<PrisonerSearchPrisoner>({ path: `/prisoner/${nomsId}` }, asSystem(username))
   }
 }

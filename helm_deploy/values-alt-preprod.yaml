@@ -32,6 +32,7 @@ generic-service:
     MANAGE_ADJUDICATIONS_URL: "https://manage-adjudications-preprod.hmpps.service.justice.gov.uk"
     COURT_CASES_RELEASE_DATES_API_URL: "https://court-cases-release-dates-api-preprod.hmpps.service.justice.gov.uk"
     THING_TO_DO_INTERCEPT_ENABLED: "true"
+    USE_PRISONER_SEARCH: "true"
 
 generic-prometheus-alerts:
   targetApplication: calculate-release-dates-alt-preprod

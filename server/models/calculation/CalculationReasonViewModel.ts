@@ -1,6 +1,6 @@
 import PrisonerContextViewModel from '../PrisonerContextViewModel'
 import { CalculationReason } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class CalculationReasonViewModel extends PrisonerContextViewModel {
   protected otherReasonId: string
@@ -8,7 +8,7 @@ export default class CalculationReasonViewModel extends PrisonerContextViewModel
   protected requiresFurtherDetailsIds: string[]
 
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     public reasons: CalculationReason[],
     public isLatestCalcCRDS: boolean,
     public calculationReasonId?: string,

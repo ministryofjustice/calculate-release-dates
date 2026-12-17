@@ -1,10 +1,10 @@
 import PrisonerContextViewModel from '../PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import { GenuineOverrideReason } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class GenuineOverrideSelectReasonViewModel extends PrisonerContextViewModel {
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     public reasons: GenuineOverrideReason[],
     public reason: string | undefined,
     public reasonFurtherDetail: string | undefined,

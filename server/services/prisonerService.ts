@@ -3,13 +3,10 @@ import PrisonApiClient from '../data/prisonApiClient'
 import PrisonerSearchApiClient from '../data/prisonerSearchApiClient'
 import { FullPageError } from '../types/FullPageError'
 import deriveAccessibleCaseloads from '../utils/caseloads'
-import {
-  PrisonApiPrisoner,
-  PrisonApiReturnToCustodyDate,
-  PrisonApiUserCaseloads,
-} from '../@types/prisonApi/prisonClientTypes'
-import { Prisoner, PrisonerSearchCriteria } from '../@types/prisonerOffenderSearch/prisonerSearchClientTypes'
+import { PrisonApiReturnToCustodyDate, PrisonApiUserCaseloads } from '../@types/prisonApi/prisonClientTypes'
 import logger from '../../logger'
+import config from '../config'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class PrisonerService {
   constructor(
@@ -26,7 +23,7 @@ export default class PrisonerService {
     username: string,
     userCaseloads: string[],
     userRoles: string[],
-  ): Promise<PrisonApiPrisoner> {
+  ): Promise<CrdsPrisonerDetails> {
     return this.getAccessiblePrisoner(nomsId, username, userCaseloads, userRoles)
   }
 
@@ -35,7 +32,7 @@ export default class PrisonerService {
     username: string,
     userCaseloads: string[],
     userRoles: string[],
-  ): Promise<PrisonApiPrisoner> {
+  ): Promise<CrdsPrisonerDetails> {
     return this.getAccessiblePrisoner(nomsId, username, userCaseloads, userRoles)
   }
 
@@ -44,7 +41,7 @@ export default class PrisonerService {
     username: string,
     userCaseloads: string[],
     userRoles: string[],
-  ): Promise<PrisonApiPrisoner> {
+  ): Promise<CrdsPrisonerDetails> {
     const accessibleCaseloads = deriveAccessibleCaseloads(userCaseloads, userRoles)
     return this.getPrisonerDetailImpl(nomsId, username, accessibleCaseloads)
   }
@@ -53,9 +50,46 @@ export default class PrisonerService {
     nomsId: string,
     username: string,
     accessibleCaseloads: string[],
-  ): Promise<PrisonApiPrisoner> {
+  ): Promise<CrdsPrisonerDetails> {
     try {
-      const prisonerDetail = await this.prisonApiClient.getPrisonerDetail(nomsId, username)
+      let prisonerDetail: CrdsPrisonerDetails
+      if (config.featureToggles.usePrisonerSearch) {
+        const prisonerSearchPrisoner = await this.prisonerSearchApiClient.getPrisonerDetail(nomsId, username)
+        prisonerDetail = {
+          offenderNo: prisonerSearchPrisoner.prisonerNumber,
+          bookingId: Number(prisonerSearchPrisoner.bookingId),
+          firstName: prisonerSearchPrisoner.firstName,
+          middleName: prisonerSearchPrisoner.middleNames,
+          lastName: prisonerSearchPrisoner.lastName,
+          dateOfBirth: prisonerSearchPrisoner.dateOfBirth,
+          agencyId: prisonerSearchPrisoner.prisonId,
+          imprisonmentStatus: prisonerSearchPrisoner.imprisonmentStatus,
+          imprisonmentStatusDescription: prisonerSearchPrisoner.imprisonmentStatusDescription,
+          assignedLivingUnit: {
+            agencyName: prisonerSearchPrisoner.prisonName,
+            description: prisonerSearchPrisoner.cellLocation,
+          },
+        }
+      } else {
+        const prisonApiPrisoner = await this.prisonApiClient.getPrisonerDetail(nomsId, username)
+        prisonerDetail = {
+          offenderNo: prisonApiPrisoner.offenderNo,
+          bookingId: prisonApiPrisoner.bookingId,
+          firstName: prisonApiPrisoner.firstName,
+          middleName: prisonApiPrisoner.middleName,
+          lastName: prisonApiPrisoner.lastName,
+          dateOfBirth: prisonApiPrisoner.dateOfBirth,
+          agencyId: prisonApiPrisoner.agencyId,
+          imprisonmentStatus: prisonApiPrisoner.imprisonmentStatus,
+          imprisonmentStatusDescription: prisonApiPrisoner.imprisonmentStatusDescription,
+        }
+        if (prisonApiPrisoner.assignedLivingUnit) {
+          prisonerDetail.assignedLivingUnit = {
+            agencyName: prisonApiPrisoner.assignedLivingUnit.agencyName,
+            description: prisonApiPrisoner.assignedLivingUnit.description,
+          }
+        }
+      }
 
       logger.info('Accessible caseloads:', accessibleCaseloads)
       logger.info('Prisoner agencyId:', prisonerDetail.agencyId)
@@ -77,10 +111,6 @@ export default class PrisonerService {
       }
       throw error
     }
-  }
-
-  async searchPrisoners(username: string, criteria: PrisonerSearchCriteria): Promise<Prisoner[]> {
-    return this.prisonerSearchApiClient.searchPrisoners(username, criteria)
   }
 
   async getUsersCaseloads(token: string): Promise<PrisonApiUserCaseloads[]> {
