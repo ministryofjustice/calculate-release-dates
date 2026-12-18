@@ -4,12 +4,12 @@ import * as cheerio from 'cheerio'
 import { appWithAllRoutes, flashProvider, user } from '../../testutils/appSetup'
 import SessionSetup from '../../testutils/sessionSetup'
 import PrisonerService from '../../../services/prisonerService'
-import { PrisonApiPrisoner } from '../../../@types/prisonApi/prisonClientTypes'
 import DateTypeConfigurationService from '../../../services/dateTypeConfigurationService'
 import AuthorisedRoles from '../../../enumerations/authorisedRoles'
 import { testDateTypeToDescriptions } from '../../../testutils/createUserToken'
 import { GenuineOverrideInputs } from '../../../@types/journeys'
 import DateValidationService from '../../../services/dateValidationService'
+import { CrdsPrisonerDetails } from '../../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../../services/dateTypeConfigurationService')
 jest.mock('../../../services/prisonerService')
@@ -31,7 +31,7 @@ describe('AddGenuineOverrideDateController', () => {
     offenderNo: prisonerNumber,
     firstName: 'Anon',
     lastName: 'Nobody',
-  } as PrisonApiPrisoner
+  } as CrdsPrisonerDetails
   const pageUrl = `/calculation/${prisonerNumber}/override/HDCED/edit/${calculationRequestId}`
   const pageUrlForCRD = `/calculation/${prisonerNumber}/override/CRD/edit/${calculationRequestId}`
   let currentUser: Express.User

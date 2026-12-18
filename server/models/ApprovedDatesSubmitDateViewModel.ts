@@ -1,12 +1,12 @@
 import PrisonerContextViewModel from './PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import { SubmittedDate } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import { EnteredDate } from '../services/dateValidationService'
 import { ManualEntrySelectedDate } from '../types/ManualJourney'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class ApprovedDatesSubmitDateViewModel extends PrisonerContextViewModel {
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     public backLink: string,
     public date: ManualEntrySelectedDate,
     public previousDate: SubmittedDate,

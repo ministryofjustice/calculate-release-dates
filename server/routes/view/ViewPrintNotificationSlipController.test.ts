@@ -12,10 +12,9 @@ import CalculateReleaseDatesService from '../../services/calculateReleaseDatesSe
 import { appWithAllRoutes } from '../testutils/appSetup'
 import {
   AnalysedPrisonApiBookingAndSentenceAdjustments,
-  PrisonAPIAssignedLivingUnit,
   PrisonApiPrisoner,
-  PrisonApiSentenceDetail,
 } from '../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/prisonerService')
 jest.mock('../../services/viewReleaseDatesService')
@@ -44,21 +43,11 @@ const stubbedPrisonerData = {
   imprisonmentStatusDescription: 'Serving Life Imprisonment',
   religion: 'Christian',
   agencyId: 'LEI',
-  sentenceDetail: {
-    sentenceStartDate: '12/12/2019',
-    additionalDaysAwarded: 4,
-    tariffDate: '12/12/2030',
-    releaseDate: '12/12/2028',
-    conditionalReleaseDate: '12/12/2025',
-    confirmedReleaseDate: '12/12/2026',
-    sentenceExpiryDate: '16/12/2030',
-    licenceExpiryDate: '16/12/2030',
-  } as PrisonApiSentenceDetail,
   assignedLivingUnit: {
     agencyName: 'Foo Prison (HMP)',
     description: 'D-2-003',
-  } as PrisonAPIAssignedLivingUnit,
-} as PrisonApiPrisoner
+  },
+} as CrdsPrisonerDetails
 const stubbedAdjustments = {
   sentenceAdjustments: [
     {
@@ -719,9 +708,8 @@ describe('Print Notification slip controller tests', () => {
       offenderNo: 'A1234AA',
       firstName: 'Anon',
       lastName: 'Bloggs',
-      sentenceDetail: {} as PrisonApiSentenceDetail,
-      assignedLivingUnit: {} as PrisonAPIAssignedLivingUnit,
-    } as PrisonApiPrisoner
+      assignedLivingUnit: {},
+    } as CrdsPrisonerDetails
     viewReleaseDatesService.getPrisonerDetail.mockResolvedValue(stubbedNoPrisonPrisonerData)
     viewReleaseDatesService.getSentencesAndOffences.mockResolvedValue(stubbedSentencesAndOffences)
     viewReleaseDatesService.getBookingAndSentenceAdjustments.mockResolvedValue(stubbedNoAdjustments)
@@ -794,8 +782,7 @@ describe('Print Notification slip controller tests', () => {
       bookingAdjustments: [],
     } as AnalysedPrisonApiBookingAndSentenceAdjustments
     const stubbedNoPrisonPrisonerData = {
-      sentenceDetail: {} as PrisonApiSentenceDetail,
-      assignedLivingUnit: {} as PrisonAPIAssignedLivingUnit,
+      assignedLivingUnit: {},
     } as PrisonApiPrisoner
     const stubbedReleaseDatesUsingCalcReqIdLocal: DetailedCalculationResults = {
       context: {

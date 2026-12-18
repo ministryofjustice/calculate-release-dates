@@ -4,7 +4,7 @@ import {
   AnalysedSentenceAndOffence,
   CalculationUserInputs,
 } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
-import { PrisonApiPrisoner, PrisonApiReturnToCustodyDate } from '../@types/prisonApi/prisonClientTypes'
+import { PrisonApiReturnToCustodyDate } from '../@types/prisonApi/prisonClientTypes'
 import { ErrorMessages } from '../types/ErrorMessages'
 import { groupBy, indexBy } from '../utils/utils'
 import CourtCaseTableViewModel from './CourtCaseTableViewModel'
@@ -13,6 +13,7 @@ import AdjustmentTablesModel, {
   adjustmentsTablesFromAdjustmentDTOs,
 } from '../views/pages/components/adjustments-tables/AdjustmentTablesModel'
 import { CcrdServiceDefinitions } from '../@types/courtCasesReleaseDatesApi/types'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class SentenceAndOffenceViewModel {
   public cases: CourtCaseTableViewModel[]
@@ -28,7 +29,7 @@ export default class SentenceAndOffenceViewModel {
   public adjustmentsTablesModel: AdjustmentTablesModel
 
   public constructor(
-    public prisonerDetail: PrisonApiPrisoner,
+    public prisonerDetail: CrdsPrisonerDetails,
     public userInputs: CalculationUserInputs,
     sentencesAndOffences: AnalysedSentenceAndOffence[],
     public viewJourney: boolean,

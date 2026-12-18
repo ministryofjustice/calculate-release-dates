@@ -1,10 +1,10 @@
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import CommonLayoutViewModel from './CommonLayoutViewModel'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default abstract class PrisonerContextViewModel extends CommonLayoutViewModel {
-  protected prisonerDetail: PrisonApiPrisoner
+  protected prisonerDetail: CrdsPrisonerDetails
 
-  protected constructor(prisonerDetail: PrisonApiPrisoner) {
+  protected constructor(prisonerDetail: CrdsPrisonerDetails) {
     super(prisonerDetail)
     this.prisonerDetail = prisonerDetail
   }

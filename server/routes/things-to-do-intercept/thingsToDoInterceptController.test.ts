@@ -3,10 +3,10 @@ import type { Express } from 'express'
 import * as cheerio from 'cheerio'
 import { appWithAllRoutes, user } from '../testutils/appSetup'
 import PrisonerService from '../../services/prisonerService'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import { CcrdServiceDefinitions } from '../../@types/courtCasesReleaseDatesApi/types'
 import CourtCasesReleaseDatesService from '../../services/courtCasesReleaseDatesService'
 import AuthorisedRoles from '../../enumerations/authorisedRoles'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/prisonerService')
 jest.mock('../../services/courtCasesReleaseDatesService')
@@ -22,7 +22,7 @@ const stubbedPrisonerData = {
   offenderNo: 'A1234AA',
   firstName: 'Anon',
   lastName: 'Nobody',
-} as PrisonApiPrisoner
+} as CrdsPrisonerDetails
 
 const serviceDefinitionsOnlyCrdThingsToDo = {
   services: {

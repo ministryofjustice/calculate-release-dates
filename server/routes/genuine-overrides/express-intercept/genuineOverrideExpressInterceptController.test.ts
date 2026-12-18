@@ -5,9 +5,9 @@ import CalculateReleaseDatesService from '../../../services/calculateReleaseDate
 import { appWithAllRoutes, user } from '../../testutils/appSetup'
 import SessionSetup from '../../testutils/sessionSetup'
 import PrisonerService from '../../../services/prisonerService'
-import { PrisonApiPrisoner } from '../../../@types/prisonApi/prisonClientTypes'
 import AuthorisedRoles from '../../../enumerations/authorisedRoles'
 import { GenuineOverrideInputs } from '../../../@types/journeys'
+import { CrdsPrisonerDetails } from '../../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../../services/calculateReleaseDatesService')
 jest.mock('../../../services/prisonerService')
@@ -29,7 +29,7 @@ describe('GenuineOverrideExpressInterceptController', () => {
     offenderNo: prisonerNumber,
     firstName: 'Anon',
     lastName: 'Nobody',
-  } as PrisonApiPrisoner
+  } as CrdsPrisonerDetails
   const pageUrl = `/calculation/${prisonerNumber}/express-override-intercept/${calculationRequestId}`
 
   let currentUser: Express.User

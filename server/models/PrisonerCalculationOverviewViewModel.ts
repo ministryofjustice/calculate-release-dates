@@ -3,13 +3,13 @@ import {
   LatestCalculationCardConfig,
 } from '@ministryofjustice/hmpps-court-cases-release-dates-design/hmpps/@types'
 import OptionalPrisonerContextViewModel from './OptionalPrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import {
   HistoricCalculationSummary,
   PrisonerCalculationOverview,
 } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import latestCalculationComponentConfig from '../utils/latestCalculation'
 import { CcrdServiceDefinitions } from '../@types/courtCasesReleaseDatesApi/types'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class PrisonerCalculationOverviewViewModel extends OptionalPrisonerContextViewModel {
   public latestCalculationCardConfig?: LatestCalculationCardConfig
@@ -50,7 +50,7 @@ export default class PrisonerCalculationOverviewViewModel extends OptionalPrison
     prisonerCalculationOverview: PrisonerCalculationOverview,
     public serviceDefinitions: CcrdServiceDefinitions,
     public allowBulkLoad: boolean,
-    prisonerDetail?: PrisonApiPrisoner,
+    prisonerDetail?: CrdsPrisonerDetails,
   ) {
     super(prisonerDetail)
     this.numberOfActiveSentences = prisonerCalculationOverview.numberOfSentences

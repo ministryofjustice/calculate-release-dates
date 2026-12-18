@@ -1801,8 +1801,6 @@ export type Alert = {
 }
 
 export type AssignedLivingUnit = {
-  agencyId: string
-  locationId: number
   description: string
   agencyName: string
 }

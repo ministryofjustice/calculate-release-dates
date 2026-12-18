@@ -11,9 +11,9 @@ import {
   BookingCalculation,
   CalculationBreakdown,
 } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
-import { PrisonAPIAssignedLivingUnit, PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import { expectMiniProfile, expectNoMiniProfile } from '../testutils/layoutExpectations'
 import { ResultsWithBreakdownAndAdjustments } from '../../@types/calculateReleaseDates/rulesWithExtraAdjustments'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/prisonerService')
 jest.mock('../../services/viewReleaseDatesService')
@@ -340,10 +340,8 @@ describe('View calculation summary controller tests', () => {
           offenderNo: stubbedPrisonerData.offenderNo,
           dateOfBirth: stubbedPrisonerData.dateOfBirth,
           assignedLivingUnit: {
-            agencyId: stubbedPrisonerData?.assignedLivingUnit?.agencyId,
             agencyName: stubbedPrisonerData?.assignedLivingUnit?.agencyName,
             description: stubbedPrisonerData?.assignedLivingUnit?.description,
-            locationId: stubbedPrisonerData?.assignedLivingUnit?.locationId,
           },
           alerts: [],
         },
@@ -478,28 +476,19 @@ describe('View calculation summary controller tests', () => {
 // Test data based on the original route tests. These are minimal but
 // structurally compatible with the controller and templates.
 
-const stubbedPrisonerData: PrisonApiPrisoner = {
+const stubbedPrisonerData: CrdsPrisonerDetails = {
   bookingId: 1,
-  offenderId: 1,
-  rootOffenderId: 1,
   offenderNo: 'A1234AA',
   firstName: 'Anon',
   lastName: 'Nobody',
-  latestLocationId: 'LEI',
-  locationDescription: 'Inside - Leeds HMP',
   dateOfBirth: '2000-06-24',
-  age: 21,
-  activeFlag: true,
-  legalStatus: 'REMAND',
-  category: 'Cat C',
   imprisonmentStatus: 'LIFE',
   imprisonmentStatusDescription: 'Serving Life Imprisonment',
-  religion: 'Christian',
   agencyId: 'LEI',
   assignedLivingUnit: {
     agencyName: 'Foo Prison (HMP)',
     description: 'D-2-003',
-  } as PrisonAPIAssignedLivingUnit,
+  },
 }
 
 const expectedMiniProfile = {
@@ -623,10 +612,8 @@ const stubbedResultsWithBreakdownAndAdjustments: ResultsWithBreakdownAndAdjustme
       offenderNo: stubbedPrisonerData.offenderNo,
       dateOfBirth: stubbedPrisonerData.dateOfBirth,
       assignedLivingUnit: {
-        agencyId: stubbedPrisonerData?.assignedLivingUnit?.agencyId,
         agencyName: stubbedPrisonerData?.assignedLivingUnit?.agencyName,
         description: stubbedPrisonerData?.assignedLivingUnit?.description,
-        locationId: stubbedPrisonerData?.assignedLivingUnit?.locationId,
       },
       alerts: [],
     },

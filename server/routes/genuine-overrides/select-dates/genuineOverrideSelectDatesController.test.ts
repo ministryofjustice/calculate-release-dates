@@ -4,13 +4,13 @@ import * as cheerio from 'cheerio'
 import { appWithAllRoutes, user } from '../../testutils/appSetup'
 import SessionSetup from '../../testutils/sessionSetup'
 import PrisonerService from '../../../services/prisonerService'
-import { PrisonApiPrisoner } from '../../../@types/prisonApi/prisonClientTypes'
 import DateTypeConfigurationService from '../../../services/dateTypeConfigurationService'
 import { getDeterminateDateTypesForManualEntry } from '../../../services/manualEntryService'
 import AuthorisedRoles from '../../../enumerations/authorisedRoles'
 import { testDateTypeToDescriptions } from '../../../testutils/createUserToken'
 import CalculateReleaseDatesService from '../../../services/calculateReleaseDatesService'
 import { GenuineOverrideInputs } from '../../../@types/journeys'
+import { CrdsPrisonerDetails } from '../../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../../services/prisonerService')
 jest.mock('../../../services/dateTypeConfigurationService')
@@ -36,7 +36,7 @@ describe('SelectGenuineOverrideReasonController', () => {
     offenderNo: prisonerNumber,
     firstName: 'Anon',
     lastName: 'Nobody',
-  } as PrisonApiPrisoner
+  } as CrdsPrisonerDetails
   const pageUrl = `/calculation/${prisonerNumber}/override/select-dates/${calculationRequestId}`
   let currentUser: Express.User
 

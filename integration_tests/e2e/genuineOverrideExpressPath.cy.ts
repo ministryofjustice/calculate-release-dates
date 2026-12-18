@@ -21,7 +21,6 @@ context(
       cy.task('reset')
       cy.task('stubSignIn', [AuthorisedRoles.ROLE_RELEASE_DATES_CALCULATOR])
       cy.task('stubManageUser')
-      cy.task('stubPrisonerSearch')
       cy.task('stubGetUserCaseloads')
       cy.task('stubGetPrisonerDetails')
       cy.task('stubGetSentencesAndOffences')

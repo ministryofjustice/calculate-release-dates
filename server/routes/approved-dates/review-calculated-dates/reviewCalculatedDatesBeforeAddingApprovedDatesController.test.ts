@@ -6,11 +6,11 @@ import CalculateReleaseDatesService from '../../../services/calculateReleaseDate
 import { appWithAllRoutes } from '../../testutils/appSetup'
 import SessionSetup from '../../testutils/sessionSetup'
 import PrisonerService from '../../../services/prisonerService'
-import { PrisonApiPrisoner } from '../../../@types/prisonApi/prisonClientTypes'
 import DateTypeConfigurationService from '../../../services/dateTypeConfigurationService'
 import { testDateTypeToDescriptions } from '../../../testutils/createUserToken'
 import { ApprovedDatesJourney } from '../../../@types/journeys'
 import { DetailedCalculationResults } from '../../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
+import { CrdsPrisonerDetails } from '../../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../../services/calculateReleaseDatesService')
 jest.mock('../../../services/prisonerService')
@@ -37,7 +37,7 @@ describe('ReviewCalculatedDatesBeforeAddingApprovedDatesController', () => {
     offenderNo: prisonerNumber,
     firstName: 'Anon',
     lastName: 'Nobody',
-  } as PrisonApiPrisoner
+  } as CrdsPrisonerDetails
   const pageUrl = `/approved-dates/${prisonerNumber}/review-calculated-dates/${journeyId}`
 
   beforeEach(() => {

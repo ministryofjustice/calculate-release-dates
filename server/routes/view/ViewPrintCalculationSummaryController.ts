@@ -11,7 +11,7 @@ import { ErrorMessages, ErrorMessageType } from '../../types/ErrorMessages'
 import ViewCalculateReleaseDatePageViewModel from '../../models/ViewCalculateReleaseDatePageViewModel'
 import { calculationSummaryDatesCardModelFromCalculationSummaryViewModel } from '../../views/pages/components/calculation-summary-dates-card/CalculationSummaryDatesCardModel'
 import { approvedSummaryDatesCardModelFromCalculationSummaryViewModel } from '../../views/pages/components/approved-summary-dates-card/ApprovedSummaryDatesCardModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class ViewPrintCalculationSummaryController implements Controller {
   constructor(
@@ -37,7 +37,7 @@ export default class ViewPrintCalculationSummaryController implements Controller
     calculationRequestId: number,
     nomsId: string,
     username: string,
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
   ): Promise<CalculationSummaryViewModel> {
     const detailedCalculationResults = await this.calculateReleaseDatesService.getResultsWithBreakdownAndAdjustments(
       calculationRequestId,

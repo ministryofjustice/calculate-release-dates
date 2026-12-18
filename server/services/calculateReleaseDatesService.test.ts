@@ -680,10 +680,8 @@ describe('Calculate release dates service tests', () => {
           offenderNo: prisonerId,
           dateOfBirth: '2000-01-01',
           assignedLivingUnit: {
-            agencyId: 'ABC',
             agencyName: 'HMP ABC',
             description: 'Some desc',
-            locationId: 999,
           },
           alerts: [],
         },

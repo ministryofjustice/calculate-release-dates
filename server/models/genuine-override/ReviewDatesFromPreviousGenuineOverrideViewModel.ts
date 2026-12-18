@@ -1,8 +1,8 @@
 import dayjs from 'dayjs'
 import PrisonerContextViewModel from '../PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 
 import { EnteredDate } from '../../@types/journeys'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class ReviewDatesFromPreviousGenuineOverrideViewModel extends PrisonerContextViewModel {
   public dateRows: {
@@ -11,7 +11,7 @@ export default class ReviewDatesFromPreviousGenuineOverrideViewModel extends Pri
   }[]
 
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     dates: EnteredDate[],
     dateTypeDefinitions: { [p: string]: string },
     public backLink: string,

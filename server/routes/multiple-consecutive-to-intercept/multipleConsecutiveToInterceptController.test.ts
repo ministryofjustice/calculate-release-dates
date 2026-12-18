@@ -5,14 +5,10 @@ import CalculateReleaseDatesService from '../../services/calculateReleaseDatesSe
 import { appWithAllRoutes } from '../testutils/appSetup'
 import SessionSetup from '../testutils/sessionSetup'
 import PrisonerService from '../../services/prisonerService'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiSentenceDetail,
-} from '../../@types/prisonApi/prisonClientTypes'
 import CheckInformationService from '../../services/checkInformationService'
 import UserInputService from '../../services/userInputService'
 import { CalculationUserInputs } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/calculateReleaseDatesService')
 jest.mock('../../services/prisonerService')
@@ -46,21 +42,11 @@ describe('MultipleConsecutiveToInterceptController', () => {
     imprisonmentStatusDescription: 'Serving Life Imprisonment',
     religion: 'Christian',
     agencyId: 'LEI',
-    sentenceDetail: {
-      sentenceStartDate: '12/12/2019',
-      additionalDaysAwarded: 4,
-      tariffDate: '12/12/2030',
-      releaseDate: '12/12/2028',
-      conditionalReleaseDate: '12/12/2025',
-      confirmedReleaseDate: '12/12/2026',
-      sentenceExpiryDate: '16/12/2030',
-      licenceExpiryDate: '16/12/2030',
-    } as PrisonApiSentenceDetail,
     assignedLivingUnit: {
       agencyName: 'Foo Prison (HMP)',
       description: 'D-2-003',
-    } as PrisonAPIAssignedLivingUnit,
-  } as PrisonApiPrisoner
+    },
+  } as CrdsPrisonerDetails
 
   beforeEach(() => {
     app = appWithAllRoutes({

@@ -1,8 +1,8 @@
 import dayjs from 'dayjs'
 import PrisonerContextViewModel from '../PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
 import { DetailedCalculationResults } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import { getFilteredListOfDatesForDisplayOnly } from '../../views/pages/components/calculation-summary-dates-card/CalculationSummaryDatesCardModel'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class ReviewCalculatedDatesBeforeAddingApprovedDatesViewModel extends PrisonerContextViewModel {
   public dateRows: {
@@ -11,7 +11,7 @@ export default class ReviewCalculatedDatesBeforeAddingApprovedDatesViewModel ext
   }[]
 
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     detailedCalculationResults: DetailedCalculationResults,
     public backLink: string,
     public pageCancelRedirectUrl: string,

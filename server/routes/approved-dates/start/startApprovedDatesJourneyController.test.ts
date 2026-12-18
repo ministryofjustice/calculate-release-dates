@@ -11,7 +11,7 @@ import {
   CalculatedReleaseDates,
 } from '../../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import PrisonerService from '../../../services/prisonerService'
-import { PrisonApiPrisoner } from '../../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../../@types/calculateReleaseDates/prisoner'
 
 let app: Express
 let session: Partial<SessionData>
@@ -32,7 +32,7 @@ const stubbedPrisonerData = {
   offenderNo: nomsId,
   firstName: 'Anon',
   lastName: 'Nobody',
-} as PrisonApiPrisoner
+} as CrdsPrisonerDetails
 
 beforeEach(() => {
   prisonerService.getPrisonerDetail = jest.fn()
