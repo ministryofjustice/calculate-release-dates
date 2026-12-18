@@ -8,7 +8,7 @@ import { ReleaseDateForm } from '../../common-schemas/releaseDateSchemas'
 import GenuineOverrideEnterDateViewModel from '../../../models/genuine-override/GenuineOverrideEnterDateViewModel'
 import DateTypeConfigurationService from '../../../services/dateTypeConfigurationService'
 import { dateToDayMonthYear } from '../../../utils/utils'
-import { PrisonApiPrisoner } from '../../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../../@types/calculateReleaseDates/prisoner'
 
 export default class EditGenuineOverrideDateController implements Controller {
   constructor(
@@ -61,7 +61,7 @@ export default class EditGenuineOverrideDateController implements Controller {
     day: number,
     month: number,
     year: number,
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
   ): Promise<void> {
     const { username } = res.locals.user
     const description = await this.dateTypeConfigurationService

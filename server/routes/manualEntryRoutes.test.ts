@@ -5,11 +5,6 @@ import * as cheerio from 'cheerio'
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import { appWithAllRoutes } from './testutils/appSetup'
 import PrisonerService from '../services/prisonerService'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiSentenceDetail,
-} from '../@types/prisonApi/prisonClientTypes'
 import CalculateReleaseDatesService from '../services/calculateReleaseDatesService'
 import { ValidationMessage } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import ManualCalculationService from '../services/manualCalculationService'
@@ -25,6 +20,7 @@ import { ErrorMessageType } from '../types/ErrorMessages'
 import AuditService from '../services/auditService'
 import { ManualJourneySelectedDate } from '../types/ManualJourney'
 import CalculateReleaseDatesApiClient from '../data/calculateReleaseDatesApiClient'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../services/prisonerService')
 jest.mock('../services/calculateReleaseDatesService')
@@ -72,21 +68,12 @@ const stubbedPrisonerData = {
   imprisonmentStatusDescription: 'Serving Life Imprisonment',
   religion: 'Christian',
   agencyId: 'LEI',
-  sentenceDetail: {
-    sentenceStartDate: '12/12/2019',
-    additionalDaysAwarded: 4,
-    tariffDate: '12/12/2030',
-    releaseDate: '12/12/2028',
-    conditionalReleaseDate: '12/12/2025',
-    confirmedReleaseDate: '12/12/2026',
-    sentenceExpiryDate: '16/12/2030',
-    licenceExpiryDate: '16/12/2030',
-  } as PrisonApiSentenceDetail,
   assignedLivingUnit: {
     agencyName: 'Foo Prison (HMP)',
     description: 'D-2-003',
-  } as PrisonAPIAssignedLivingUnit,
-} as PrisonApiPrisoner
+  },
+} as CrdsPrisonerDetails
+
 const expectedMiniProfile = {
   name: 'Nobody, Anon',
   dob: '24/06/2000',

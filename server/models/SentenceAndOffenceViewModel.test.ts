@@ -3,12 +3,8 @@ import {
   CalculationUserInputs,
 } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import SentenceAndOffenceViewModel from './SentenceAndOffenceViewModel'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiReturnToCustodyDate,
-  PrisonApiSentenceDetail,
-} from '../@types/prisonApi/prisonClientTypes'
+import { PrisonApiReturnToCustodyDate } from '../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 const stubbedPrisonerData = {
   offenderNo: 'A1234AA',
@@ -25,21 +21,11 @@ const stubbedPrisonerData = {
   imprisonmentStatusDescription: 'Serving Life Imprisonment',
   religion: 'Christian',
   agencyId: 'LEI',
-  sentenceDetail: {
-    sentenceStartDate: '12/12/2019',
-    additionalDaysAwarded: 4,
-    tariffDate: '12/12/2030',
-    releaseDate: '12/12/2028',
-    conditionalReleaseDate: '12/12/2025',
-    confirmedReleaseDate: '12/12/2026',
-    sentenceExpiryDate: '16/12/2030',
-    licenceExpiryDate: '16/12/2030',
-  } as PrisonApiSentenceDetail,
   assignedLivingUnit: {
     agencyName: 'Foo Prison (HMP)',
     description: 'D-2-003',
-  } as PrisonAPIAssignedLivingUnit,
-} as PrisonApiPrisoner
+  },
+} as CrdsPrisonerDetails
 
 const stubbedReturnToCustodyDate = {
   returnToCustodyDate: '2022-04-12',

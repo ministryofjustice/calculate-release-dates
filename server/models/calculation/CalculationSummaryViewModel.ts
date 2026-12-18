@@ -4,15 +4,16 @@ import {
   DetailedCalculationResults,
 } from '../../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import ReleaseDateWithAdjustments from '../../@types/calculateReleaseDates/releaseDateWithAdjustments'
-import { PrisonApiOffenderSentenceAndOffences, PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
+import { PrisonApiOffenderSentenceAndOffences } from '../../@types/prisonApi/prisonClientTypes'
 import { ErrorMessages } from '../../types/ErrorMessages'
 import SentenceTypes from '../SentenceTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class CalculationSummaryViewModel {
   constructor(
     public calculationRequestId: number,
     public nomsId: string,
-    public prisonerDetail: PrisonApiPrisoner,
+    public prisonerDetail: CrdsPrisonerDetails,
     public sentencesAndOffences: PrisonApiOffenderSentenceAndOffences[],
     public hasNone: boolean,
     public viewJourney: boolean,

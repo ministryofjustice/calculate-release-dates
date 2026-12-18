@@ -5,12 +5,7 @@ import CalculateReleaseDatesService from '../../services/calculateReleaseDatesSe
 import { appWithAllRoutes } from '../testutils/appSetup'
 import SessionSetup from '../testutils/sessionSetup'
 import PrisonerService from '../../services/prisonerService'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiReturnToCustodyDate,
-  PrisonApiSentenceDetail,
-} from '../../@types/prisonApi/prisonClientTypes'
+import { PrisonApiReturnToCustodyDate } from '../../@types/prisonApi/prisonClientTypes'
 import { expectMiniProfileNoLocation } from '../testutils/layoutExpectations'
 import {
   AnalysedAdjustment,
@@ -28,6 +23,7 @@ import { FullPageError } from '../../types/FullPageError'
 import { CcrdServiceDefinitions } from '../../@types/courtCasesReleaseDatesApi/types'
 import CourtCasesReleaseDatesService from '../../services/courtCasesReleaseDatesService'
 import ErrorMessage from '../../types/ErrorMessage'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/calculateReleaseDatesService')
 jest.mock('../../services/prisonerService')
@@ -67,21 +63,11 @@ describe('CheckInformationController', () => {
     imprisonmentStatusDescription: 'Serving Life Imprisonment',
     religion: 'Christian',
     agencyId: 'LEI',
-    sentenceDetail: {
-      sentenceStartDate: '12/12/2019',
-      additionalDaysAwarded: 4,
-      tariffDate: '12/12/2030',
-      releaseDate: '12/12/2028',
-      conditionalReleaseDate: '12/12/2025',
-      confirmedReleaseDate: '12/12/2026',
-      sentenceExpiryDate: '16/12/2030',
-      licenceExpiryDate: '16/12/2030',
-    } as PrisonApiSentenceDetail,
     assignedLivingUnit: {
       agencyName: 'Foo Prison (HMP)',
       description: 'D-2-003',
-    } as PrisonAPIAssignedLivingUnit,
-  } as PrisonApiPrisoner
+    },
+  } as CrdsPrisonerDetails
 
   const stubbedSentencesAndOffences = [
     {

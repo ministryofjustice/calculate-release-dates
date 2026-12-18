@@ -1,11 +1,11 @@
 import PrintNotificationSlipViewModel from './PrintNotificationSlipViewModel'
 import ViewRouteSentenceAndOffenceViewModel from './ViewRouteSentenceAndOffenceViewModel'
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import KeyDate from './KeyDate'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 describe('Print Release Dates Notification Slip', () => {
   describe('dates in correct order for subset of Non DTO dates', () => {
-    const prisonerDetail = { offenderNo: 'A1234AA', firstName: 'John', lastName: 'Smith' } as PrisonApiPrisoner
+    const prisonerDetail = { offenderNo: 'A1234AA', firstName: 'John', lastName: 'Smith' } as CrdsPrisonerDetails
     const viewRouteSentenceAndOffenceViewModel = new ViewRouteSentenceAndOffenceViewModel(
       prisonerDetail,
       null,
@@ -139,7 +139,7 @@ describe('Print Release Dates Notification Slip', () => {
   })
 
   describe('Has key Dates in correct order', () => {
-    const prisonerDetail = { offenderNo: 'A1234AA', firstName: 'John', lastName: 'Smith' } as PrisonApiPrisoner
+    const prisonerDetail = { offenderNo: 'A1234AA', firstName: 'John', lastName: 'Smith' } as CrdsPrisonerDetails
     const viewRouteSentenceAndOffenceViewModel = new ViewRouteSentenceAndOffenceViewModel(
       prisonerDetail,
       null,

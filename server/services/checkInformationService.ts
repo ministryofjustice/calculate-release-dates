@@ -6,8 +6,8 @@ import CalculateReleaseDatesService from './calculateReleaseDatesService'
 import PrisonerService from './prisonerService'
 import { CalculationUserInputs } from '../@types/calculateReleaseDates/calculateReleaseDatesClientTypes'
 import { convertValidationToErrorMessages } from '../utils/utils'
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import { CcrdServiceDefinitions } from '../@types/courtCasesReleaseDatesApi/types'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class CheckInformationService {
   constructor(
@@ -21,7 +21,7 @@ export default class CheckInformationService {
     nomsId: string,
     userInputs: CalculationUserInputs,
     username: string,
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     serviceDefinitions: CcrdServiceDefinitions,
   ): Promise<SentenceAndOffenceViewModel> {
     const [sentencesAndOffences, ersedAvailable, analysedAdjustments, validationResult] = await Promise.all([

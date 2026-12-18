@@ -1,9 +1,9 @@
 import PrisonerContextViewModel from '../PrisonerContextViewModel'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class ManualEntryRemoteDateViewModel extends PrisonerContextViewModel {
   constructor(
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
     public dateToRemove: string,
     public fullDateName: string,
     public pageCancelRedirectUrl?: string,

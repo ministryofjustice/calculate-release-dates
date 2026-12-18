@@ -7,11 +7,7 @@ import CalculateReleaseDatesService from '../../services/calculateReleaseDatesSe
 import ViewReleaseDatesService from '../../services/viewReleaseDatesService'
 import AuditService from '../../services/auditService'
 import { appWithAllRoutes } from '../testutils/appSetup'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiSentenceDetail,
-} from '../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../services/userService')
 jest.mock('../../services/calculateReleaseDatesService')
@@ -75,12 +71,12 @@ const stubbedPrisonerData = {
     confirmedReleaseDate: '12/12/2026',
     sentenceExpiryDate: '16/12/2030',
     licenceExpiryDate: '16/12/2030',
-  } as PrisonApiSentenceDetail,
+  },
   assignedLivingUnit: {
     agencyName: 'Foo Prison (HMP)',
     description: 'D-2-003',
-  } as PrisonAPIAssignedLivingUnit,
-} as PrisonApiPrisoner
+  },
+} as CrdsPrisonerDetails
 
 beforeEach(() => {
   app = appWithAllRoutes({

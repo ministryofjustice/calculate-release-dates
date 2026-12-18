@@ -9,7 +9,7 @@ import {
 } from '../../views/pages/components/calculation-summary-dates-card/CalculationSummaryDatesCardModel'
 import CalculationSummaryOverridesViewModel from '../../models/calculation/CalculationSummaryOverridesViewModel'
 import { sortDisplayableDates } from '../../utils/utils'
-import { PrisonApiPrisoner } from '../../@types/prisonApi/prisonClientTypes'
+import { CrdsPrisonerDetails } from '../../@types/calculateReleaseDates/prisoner'
 
 export default class CalculationSummaryOverridesController implements Controller {
   constructor(
@@ -44,7 +44,7 @@ export default class CalculationSummaryOverridesController implements Controller
     calculationRequestId: number,
     nomsId: string,
     username: string,
-    prisonerDetail: PrisonApiPrisoner,
+    prisonerDetail: CrdsPrisonerDetails,
   ) {
     const overrideResults = await this.calculateReleaseDatesService.getResultsWithBreakdownAndAdjustments(
       calculationRequestId,

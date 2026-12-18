@@ -5,10 +5,10 @@ import { randomUUID } from 'crypto'
 import { appWithAllRoutes, flashProvider } from '../../testutils/appSetup'
 import SessionSetup from '../../testutils/sessionSetup'
 import PrisonerService from '../../../services/prisonerService'
-import { PrisonApiPrisoner } from '../../../@types/prisonApi/prisonClientTypes'
 import DateTypeConfigurationService from '../../../services/dateTypeConfigurationService'
 import { testDateTypeToDescriptions } from '../../../testutils/createUserToken'
 import { ApprovedDatesJourney } from '../../../@types/journeys'
+import { CrdsPrisonerDetails } from '../../../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../../../services/dateTypeConfigurationService')
 jest.mock('../../../services/prisonerService')
@@ -30,7 +30,7 @@ describe('AddApprovedDateController', () => {
     offenderNo: prisonerNumber,
     firstName: 'Anon',
     lastName: 'Nobody',
-  } as PrisonApiPrisoner
+  } as CrdsPrisonerDetails
   const pageUrl = `/approved-dates/${prisonerNumber}/ROTL/add/${journeyId}`
 
   beforeEach(() => {

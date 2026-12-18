@@ -4,11 +4,6 @@ import nock from 'nock'
 import * as cheerio from 'cheerio'
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import PrisonerService from '../services/prisonerService'
-import {
-  PrisonAPIAssignedLivingUnit,
-  PrisonApiPrisoner,
-  PrisonApiSentenceDetail,
-} from '../@types/prisonApi/prisonClientTypes'
 import { appWithAllRoutes } from './testutils/appSetup'
 import ApprovedDatesService from '../services/approvedDatesService'
 import DateTypeConfigurationService from '../services/dateTypeConfigurationService'
@@ -24,6 +19,7 @@ import AuditService from '../services/auditService'
 import { ManualJourneySelectedDate } from '../types/ManualJourney'
 import CalculateReleaseDatesApiClient from '../data/calculateReleaseDatesApiClient'
 import { ResultsWithBreakdownAndAdjustments } from '../@types/calculateReleaseDates/rulesWithExtraAdjustments'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 jest.mock('../services/calculateReleaseDatesService')
 jest.mock('../services/auditService')
@@ -67,21 +63,11 @@ const stubbedPrisonerData = {
   imprisonmentStatusDescription: 'Serving Life Imprisonment',
   religion: 'Christian',
   agencyId: 'LEI',
-  sentenceDetail: {
-    sentenceStartDate: '12/12/2019',
-    additionalDaysAwarded: 4,
-    tariffDate: '12/12/2030',
-    releaseDate: '12/12/2028',
-    conditionalReleaseDate: '12/12/2025',
-    confirmedReleaseDate: '12/12/2026',
-    sentenceExpiryDate: '16/12/2030',
-    licenceExpiryDate: '16/12/2030',
-  } as PrisonApiSentenceDetail,
   assignedLivingUnit: {
     agencyName: 'Foo Prison (HMP)',
     description: 'D-2-003',
-  } as PrisonAPIAssignedLivingUnit,
-} as PrisonApiPrisoner
+  },
+} as CrdsPrisonerDetails
 
 const stubbedResultsWithBreakdownAndAdjustments = {
   context: {},

@@ -176,6 +176,10 @@ export const featureTogglesToConfigItems = (): ConfigItem[] => {
       description: 'Use the new landing page and calculation history',
       value: `${featureToggles.newCalculationHistoryEnabled}`,
     },
+    {
+      description: 'Use Prisoner Search instead of Prison API for prisoner details',
+      value: `${featureToggles.usePrisonerSearch}`,
+    },
   ]
 }
 

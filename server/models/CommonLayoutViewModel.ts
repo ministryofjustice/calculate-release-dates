@@ -1,12 +1,12 @@
 import { MiniProfileConfig } from '@ministryofjustice/hmpps-court-cases-release-dates-design/hmpps/@types'
-import { PrisonApiPrisoner } from '../@types/prisonApi/prisonClientTypes'
 import CommonElementConfig from './CommonElementConfig'
 import { hmppsDesignSystemsEnvironmentName } from '../utils/utils'
+import { CrdsPrisonerDetails } from '../@types/calculateReleaseDates/prisoner'
 
 export default class CommonLayoutViewModel {
   public commonElementConfig: CommonElementConfig
 
-  constructor(prisonerDetail?: PrisonApiPrisoner) {
+  constructor(prisonerDetail?: CrdsPrisonerDetails) {
     let miniProfile: MiniProfileConfig
     if (prisonerDetail) {
       miniProfile = {
