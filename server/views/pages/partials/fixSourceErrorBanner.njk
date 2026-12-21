@@ -7,32 +7,28 @@
         {% set rows = rows.concat(errorMessages) %}
         {% set rows = rows.concat(
             {
-                text: 'Update these details in the Adjustments tab',
-                href: model.getAdjustmentsTabUrl()
+                html: '<p class="govuk-body">Update these details in the <a href="' + (model.getAdjustmentsTabUrl()) | escape + '">Adjustments</a> tab.</p>'
             }
         )%}
     {% elseif fixSource === 'ADJUDICATIONS' %}
         {% set rows = rows.concat(errorMessages) %}
         {% set rows = rows.concat(
             {
-                text: 'Update these details in Adjudications',
-                href: manageAdjudicationsUrl + '/adjudication-history/' + model.prisonerDetail.offenderNo
+                html: '<p class="govuk-body">Update these details in <a href="' + (manageAdjudicationsUrl + '/adjudication-history/' + model.prisonerDetail.offenderNo) | escape + '">Adjudications</a>.</p>'
             }
         )%}
     {% elseif fixSource === 'COURT_CASES' %}
         {% set rows = rows.concat(errorMessages) %}
         {% set rows = rows.concat(
             {
-                text: 'Update these details in the Court cases tab',
-                href: model.getCourtCasesTabUrl()
+                html: '<p class="govuk-body">Update these details in the <a href="' + (model.getCourtCasesTabUrl()) | escape + '">Court cases</a> tab.</p>'
             }
         )%}
     {% elseif fixSource === 'RECALLS' %}
         {% set rows = rows.concat(errorMessages) %}
         {% set rows = rows.concat(
             {
-                text: 'Update these details in the Recalls tab',
-                href: model.getRecallsTabUrl()
+                html: '<p class="govuk-body">Update these details in the <a href="' + (model.getRecallsTabUrl()) | escape + '">Recalls</a> tab.</p>'
             }
         )%}
     {% else %}
@@ -45,6 +41,7 @@
      <div class="govuk-grid-column-full">
        {{ govukErrorSummary({
          titleText: "There is a problem",
+         classes: "check-information-errors",
          errorList: rows
        }) }}
      </div>
