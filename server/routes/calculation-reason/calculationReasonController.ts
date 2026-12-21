@@ -16,7 +16,7 @@ export default class CalculationReasonController implements Controller {
 
   GET = async (req: Request<{ nomsId: string; calculationRequestId: string }>, res: Response): Promise<void> => {
     const { user } = res.locals
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { isAddDatesFlow } = req.query as Record<string, string>
     if (!req.session.isAddDatesFlow) {
       req.session.isAddDatesFlow = {}
@@ -84,7 +84,7 @@ export default class CalculationReasonController implements Controller {
     res: Response,
   ): Promise<void> => {
     const { caseloads, userRoles, username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { calculationReasonId, furtherDetail } = req.body
 
     await this.prisonerService.checkPrisonerAccess(nomsId, username, caseloads, userRoles)

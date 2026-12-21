@@ -11,7 +11,7 @@ export default class StartApprovedDatesJourney implements Controller {
   private MAX_JOURNEYS = 5
 
   GET = async (req: Request<{ nomsId: string }>, res: Response): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { username } = res.locals.user
     const inputs = await this.calculateReleaseDatesService.getApprovedDatesInputs(nomsId, username)
     if (inputs.approvedDatesAvailable) {

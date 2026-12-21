@@ -26,7 +26,7 @@ export default class ManualEntryRoutes {
 
   public landingPage: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     if (req.session.calculationReasonId == null) {
       return res.redirect(`/calculation/${nomsId}/reason`)
@@ -118,7 +118,7 @@ export default class ManualEntryRoutes {
 
   public submitSelectedDates: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     const prisonerDetail = req.prisoner
 
@@ -170,7 +170,7 @@ export default class ManualEntryRoutes {
 
   public dateSelection: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { unchangedManualJourney } = req.session
 
     const prisonerDetail = req.prisoner
@@ -216,7 +216,7 @@ export default class ManualEntryRoutes {
 
   public enterDate: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { dateType } = req.query as Record<string, string>
 
     const prisonerDetail = req.prisoner
@@ -268,7 +268,7 @@ export default class ManualEntryRoutes {
 
   public submitDate: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { dateType } = req.query as Record<string, string>
 
     const prisonerDetail = req.prisoner
@@ -322,7 +322,7 @@ export default class ManualEntryRoutes {
 
   public loadConfirmation: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { confirmationError, reconfirm } = req.query
 
     const prisonerDetail = req.prisoner
@@ -370,7 +370,7 @@ export default class ManualEntryRoutes {
   }
 
   public loadConfirmationSubmit: RequestHandler = async (req, res): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     if (req.body == null || (req.body['confirm-dates'] !== 'yes' && req.body['confirm-dates'] !== 'no')) {
       return res.redirect(`/calculation/${nomsId}/manual-entry/confirmation?confirmationError=1`)
@@ -387,7 +387,7 @@ export default class ManualEntryRoutes {
 
   public loadRemoveDate: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     const prisonerDetail = req.prisoner
 
@@ -416,7 +416,7 @@ export default class ManualEntryRoutes {
 
   public submitRemoveDate: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     const prisonerDetail = req.prisoner
 
@@ -453,7 +453,7 @@ export default class ManualEntryRoutes {
 
   public save: RequestHandler = async (req, res): Promise<void> => {
     const { username, token } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     const prisonerDetail = req.prisoner
 
@@ -516,7 +516,7 @@ export default class ManualEntryRoutes {
 
   public noDatesConfirmation: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const prisonerDetail = req.prisoner
 
     const redirect = await this.validateUseOfManualCalculationJourneyOrRedirect(
@@ -537,7 +537,7 @@ export default class ManualEntryRoutes {
 
   public submitNoDatesConfirmation: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const prisonerDetail = req.prisoner
 
     const redirect = await this.validateUseOfManualCalculationJourneyOrRedirect(

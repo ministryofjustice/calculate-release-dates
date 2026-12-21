@@ -72,8 +72,9 @@ export const releaseDateSchema = (dateValidationService?: DateValidationService)
       if (dateValidationService) {
         const { day, month, year } = req.body
         if (day && month && year) {
-          const genuineOverrideInputs = genuineOverrideInputsForPrisoner(req, req.params.nomsId)
-          const enteredDate = { day, month, year, dateType: req.params.dateType }
+          const genuineOverrideInputs = genuineOverrideInputsForPrisoner(req, req.params.nomsId as string)
+          const dateType = req.params.dateType as string
+          const enteredDate = { day, month, year, dateType }
 
           const messageSedLedCrdDate = dateValidationService.validateSedLedCrdDates(
             enteredDate,

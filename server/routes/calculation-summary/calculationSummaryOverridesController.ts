@@ -21,7 +21,7 @@ export default class CalculationSummaryOverridesController implements Controller
     req: Request<{ nomsId: string; calculationRequestId: string }, unknown, CalculationSummaryForm>,
     res: Response,
   ): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { caseloads, userRoles, username } = res.locals.user
     const calculationRequestId = Number(req.params.calculationRequestId)
     await this.prisonerService.checkPrisonerAccess(nomsId, username, caseloads, userRoles)

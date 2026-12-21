@@ -17,7 +17,7 @@ export default class ViewPrintNotificationSlipController implements Controller {
 
   GET = async (req: Request, res: Response): Promise<void> => {
     const { caseloads, userRoles, username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const calculationRequestId = Number(req.params.calculationRequestId)
     const { fromPage, pageType } = req.query as Record<string, string>
 

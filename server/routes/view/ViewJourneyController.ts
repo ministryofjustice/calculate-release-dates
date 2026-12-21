@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express'
+import { Request, Response } from 'express'
 import { Controller } from '../controller'
 import { FullPageError } from '../../types/FullPageError'
 import PrisonerService from '../../services/prisonerService'
@@ -10,9 +10,9 @@ export default class ViewJourneyController implements Controller {
     private readonly viewReleaseDatesService: ViewReleaseDatesService,
   ) {}
 
-  GET = async (req: Request, res: Response, next?: NextFunction): Promise<void> => {
+  GET = async (req: Request, res: Response): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const prisonerDetail = req.prisoner
     try {
       const latestCalculation = await this.viewReleaseDatesService.getLatestCalculation(

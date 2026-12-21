@@ -14,7 +14,7 @@ export default class CalculationSecondCheckSummaryController implements Controll
 
   GET = async (req: Request, res: Response): Promise<void> => {
     const { caseloads, userRoles, username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     await this.prisonerService.checkPrisonerAccess(nomsId, username, caseloads, userRoles)
     const prisonerDetail = req.prisoner
 
@@ -48,7 +48,7 @@ export default class CalculationSecondCheckSummaryController implements Controll
   }
 
   POST = async (req: Request, res: Response): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { username, token } = res.locals.user
     const calculationRequestId = this.userInputService.getLatestCalculationRequestId(req, nomsId)
 
