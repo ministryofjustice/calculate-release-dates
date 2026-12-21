@@ -12,7 +12,8 @@ export default class CompareManualDetailController implements Controller {
   constructor(private readonly comparisonService: ComparisonService) {}
 
   GET = async (req: Request, res: Response): Promise<void> => {
-    const { bulkComparisonResultId, bulkComparisonDetailId } = req.params
+    const bulkComparisonResultId = req.params.bulkComparisonResultId as string
+    const bulkComparisonDetailId = req.params.bulkComparisonDetailId as string
     const { username } = res.locals.user
 
     const comparisonMismatch = await this.comparisonService.getManualMismatchComparison(
@@ -43,7 +44,8 @@ export default class CompareManualDetailController implements Controller {
   }
 
   POST = async (req: Request, res: Response): Promise<void> => {
-    const { bulkComparisonResultId, bulkComparisonDetailId } = req.params
+    const bulkComparisonResultId = req.params.bulkComparisonResultId as string
+    const bulkComparisonDetailId = req.params.bulkComparisonDetailId as string
     const { username } = res.locals.user
     const { impact, causes, detail, priority, action } = req.body
     const formCauses = Array.isArray(causes) ? causes : [causes]

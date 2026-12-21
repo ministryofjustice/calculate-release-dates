@@ -38,7 +38,9 @@ export const findError = (errors: fieldErrors, fieldName: string) => {
   }
 }
 
-export type SchemaFactory<P extends { [key: string]: string }> = (request: Request<P>) => Promise<z.ZodTypeAny>
+export type SchemaFactory<P extends { [key: string]: string | string[] }> = (
+  request: Request<P>,
+) => Promise<z.ZodTypeAny>
 
 export const redirectToInputWithErrors = <P>(
   req: Request<P>,
@@ -51,7 +53,7 @@ export const redirectToInputWithErrors = <P>(
   return res.redirect(urlWithDefaultFragmentSoAnyFieldFocusIsRemoved)
 }
 
-export const validate = <P extends { [key: string]: string }>(schema: z.ZodTypeAny | SchemaFactory<P>) => {
+export const validate = <P extends { [key: string]: string | string[] }>(schema: z.ZodTypeAny | SchemaFactory<P>) => {
   return async (req: Request<P>, res: Response, next: NextFunction) => {
     if (!schema) {
       return next()

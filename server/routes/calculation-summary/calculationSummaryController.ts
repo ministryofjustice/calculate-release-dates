@@ -25,7 +25,7 @@ export default class CalculationSummaryController implements Controller {
 
   GET = async (req: Request<{ nomsId: string; calculationRequestId: string }>, res: Response): Promise<void> => {
     const { caseloads, userRoles, username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { callbackUrl } = req.query as Record<string, string>
     await this.prisonerService.checkPrisonerAccess(nomsId, username, caseloads, userRoles)
     const calculationRequestId = Number(req.params.calculationRequestId)
@@ -117,7 +117,7 @@ export default class CalculationSummaryController implements Controller {
     req: Request<{ nomsId: string; calculationRequestId: string }, unknown, CalculationSummaryForm>,
     res: Response,
   ): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { agreeWithDates } = req.body
     const calculationRequestId = Number(req.params.calculationRequestId)
 

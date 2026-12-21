@@ -12,7 +12,7 @@ export default class ThingsToDoInterceptController implements Controller {
 
   GET = async (req: Request, res: Response): Promise<void> => {
     const { token } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     const serviceDefinitions = await this.courtCasesReleaseDatesService.getServiceDefinitions(nomsId, token)
 

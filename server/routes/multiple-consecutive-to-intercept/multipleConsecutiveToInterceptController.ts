@@ -13,7 +13,7 @@ export default class MultipleConsecutiveToInterceptController implements Control
   ) {}
 
   GET = async (req: Request<{ nomsId: string }>, res: Response): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { duration } = req.query as Record<string, string>
     const prisonerDetail = req.prisoner
 
@@ -34,7 +34,7 @@ export default class MultipleConsecutiveToInterceptController implements Control
 
   POST = async (req: Request<{ nomsId: string }>, res: Response): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { sentenceDuration } = req.body
 
     const userInputs = this.userInputService.getCalculationUserInputForPrisoner(req, nomsId)

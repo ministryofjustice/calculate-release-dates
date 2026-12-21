@@ -15,7 +15,7 @@ export default class SecondCheckController implements Controller {
     res: Response,
   ): Promise<void> => {
     const { caseloads, userRoles, username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     await this.prisonerService.checkPrisonerAccess(nomsId, username, caseloads, userRoles)
     this.setReason(req, nomsId, 18)
