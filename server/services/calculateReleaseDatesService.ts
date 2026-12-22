@@ -340,6 +340,7 @@ export default class CalculateReleaseDatesService {
       const secondCheckResult = await this.calculateReleaseDatesApiRestClient.confirmSecondCheck(
         calculationRequestId,
         token,
+        username,
       )
 
       if (secondCheckResult.success) {
@@ -366,7 +367,7 @@ export default class CalculateReleaseDatesService {
   }
 
   async confirmCalculation(
-    userName: string,
+    username: string,
     nomsId: string,
     calculationRequestId: number,
     body: SubmitCalculationRequest,
@@ -377,9 +378,10 @@ export default class CalculateReleaseDatesService {
         calculationRequestId,
         body,
         token,
+        username,
       )
       await this.auditService.publishSentenceCalculation(
-        userName,
+        username,
         calculation.prisonerId,
         nomsId,
         calculation.calculationReference,
@@ -387,13 +389,13 @@ export default class CalculateReleaseDatesService {
       return calculation
     } catch (error) {
       const err = error instanceof Error ? error : new Error(String(error))
-      await this.auditService.publishSentenceCalculationFailure(userName, nomsId, err)
+      await this.auditService.publishSentenceCalculationFailure(username, nomsId, err)
       throw err
     }
   }
 
   async createGenuineOverrideForCalculation(
-    userName: string,
+    username: string,
     nomsId: string,
     calculationRequestId: number,
     body: GenuineOverrideRequest,
@@ -401,7 +403,7 @@ export default class CalculateReleaseDatesService {
   ): Promise<GenuineOverrideCreatedResponse> {
     try {
       const genuineOverrideResponse = await this.calculateReleaseDatesApiRestClient
-        .createGenuineOverrideForCalculation(calculationRequestId, body, token)
+        .createGenuineOverrideForCalculation(calculationRequestId, body, token, username)
         .catch(error => {
           if ((error.status ?? error.responseStatus) === 400) {
             logger.info(`Received 400 on creating genuine override. Date selection was invalid.`)
@@ -411,7 +413,7 @@ export default class CalculateReleaseDatesService {
         })
       if (genuineOverrideResponse.success) {
         await this.auditService.publishGenuineOverride(
-          userName,
+          username,
           nomsId,
           genuineOverrideResponse.originalCalculationRequestId,
           genuineOverrideResponse.newCalculationRequestId,
@@ -420,7 +422,7 @@ export default class CalculateReleaseDatesService {
       return genuineOverrideResponse
     } catch (error) {
       const err = error instanceof Error ? error : new Error(String(error))
-      await this.auditService.publishGenuineOverrideFailed(userName, nomsId, calculationRequestId, err)
+      await this.auditService.publishGenuineOverrideFailed(username, nomsId, calculationRequestId, err)
       throw err
     }
   }
