@@ -554,22 +554,23 @@ export default class CalculateReleaseDatesApiClient extends RestClient {
     calculationRequestId: number,
     body: SubmitCalculationRequest,
     token: string,
+    username: string,
   ): Promise<BookingCalculation> {
     return this.post<BookingCalculation>(
       {
         path: `/calculation/confirm/${calculationRequestId}`,
         data: body,
       },
-      asUser(token),
+      config.featureToggles.useSystemTokenToWriteToNomis ? asSystem(username) : asUser(token),
     )
   }
 
-  confirmSecondCheck(calculationRequestId: number, token: string): Promise<ConfirmSecondCheckResult> {
+  confirmSecondCheck(calculationRequestId: number, token: string, username: string): Promise<ConfirmSecondCheckResult> {
     return this.post<ConfirmSecondCheckResult>(
       {
         path: `/calculation/confirm/second-check/${calculationRequestId}`,
       },
-      asUser(token),
+      config.featureToggles.useSystemTokenToWriteToNomis ? asSystem(username) : asUser(token),
     )
   }
 
@@ -577,13 +578,14 @@ export default class CalculateReleaseDatesApiClient extends RestClient {
     calculationRequestId: number,
     body: GenuineOverrideRequest,
     token: string,
+    username: string,
   ): Promise<GenuineOverrideCreatedResponse> {
     return this.post<GenuineOverrideCreatedResponse>(
       {
         path: `/genuine-override/calculation/${calculationRequestId}`,
         data: body,
       },
-      asUser(token),
+      config.featureToggles.useSystemTokenToWriteToNomis ? asSystem(username) : asUser(token),
     )
   }
 
@@ -591,13 +593,14 @@ export default class CalculateReleaseDatesApiClient extends RestClient {
     nomsId: string,
     manualEntryRequest: ManualEntryRequest,
     token: string,
+    username: string,
   ): Promise<ManualCalculationResponse> {
     return this.post<ManualCalculationResponse>(
       {
         path: `/manual-calculation/${nomsId}`,
         data: manualEntryRequest,
       },
-      asUser(token),
+      config.featureToggles.useSystemTokenToWriteToNomis ? asSystem(username) : asUser(token),
     )
   }
 

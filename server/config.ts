@@ -149,6 +149,7 @@ export default {
     thingsToDoIntercept: get('THING_TO_DO_INTERCEPT_ENABLED', false) === 'true',
     newCalculationHistoryEnabled: get('NEW_CALC_HISTORY_ENABLED', false) === 'true',
     usePrisonerSearch: get('USE_PRISONER_SEARCH', false) === 'true',
+    useSystemTokenToWriteToNomis: get('USE_SYSTEM_TOKEN_TO_WRITE_TO_NOMIS', false) === 'true',
   },
   environmentName: get('ENVIRONMENT_NAME', ''),
   appInsightsConnectionString: get('APPLICATIONINSIGHTS_CONNECTION_STRING', '', requiredInProduction),
