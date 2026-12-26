@@ -96,7 +96,7 @@
     "@types/passport-oauth2": "^1.8.0",
     "@types/superagent": "^8.1.11",
     "@types/supertest": "^7.2.1",
-    "audit-ci": "^7.1.1",
+    "audit-ci": "^8.0.1",
     "axe-core": "^4.14.1",
     "cheerio": "^1.2.0",
     "cookie-session": "^2.1.1",
