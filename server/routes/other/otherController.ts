@@ -9,7 +9,7 @@ export default class OtherController implements Controller {
 
   GET = async (req: Request, res: Response): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     try {
       const imageStream = await this.prisonerService.getPrisonerImage(username, nomsId)

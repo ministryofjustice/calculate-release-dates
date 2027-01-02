@@ -11,7 +11,8 @@ export default class CompareManualJsonController implements Controller {
   ) {}
 
   GET = async (req: Request, res: Response): Promise<void> => {
-    const { bulkComparisonResultId, bulkComparisonDetailId } = req.params
+    const bulkComparisonResultId = req.params.bulkComparisonResultId as string
+    const bulkComparisonDetailId = req.params.bulkComparisonDetailId as string
     const { username } = res.locals.user
 
     const comparisonMismatch = await this.comparisonService.getManualMismatchComparison(

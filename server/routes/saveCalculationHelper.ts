@@ -12,7 +12,7 @@ const saveCalculation = async (
   errorUrl: string,
 ) => {
   const { username, token } = res.locals.user
-  const { nomsId } = req.params
+  const nomsId = req.params.nomsId as string
   const calculationRequestId = Number(req.params.calculationRequestId)
   const approvedDates: ManualJourneySelectedDate[] =
     req.session.selectedApprovedDates != null && req.session.selectedApprovedDates[nomsId] != null

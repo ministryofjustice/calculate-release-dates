@@ -114,7 +114,7 @@ export default class ViewCalculationSummaryController implements Controller {
   }
 
   GET = async (req: Request, res: Response): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { caseloads, userRoles, username } = res.locals.user
     const calculationRequestId = Number(req.params.calculationRequestId)
 

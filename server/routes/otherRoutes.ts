@@ -10,7 +10,7 @@ export default class OtherRoutes {
 
   public getPrisonerImage: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     this.prisonerService
       .getPrisonerImage(username, nomsId)
       .then(data => {

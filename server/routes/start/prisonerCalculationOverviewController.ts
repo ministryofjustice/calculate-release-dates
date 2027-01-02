@@ -14,7 +14,7 @@ export default class PrisonerCalculationOverviewController implements Controller
 
   GET = async (req: Request, res: Response): Promise<void> => {
     const { token, username, userRoles } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     const prisonerDetail = req.prisoner
     const prisonerCalculationOverview = await this.calculateReleaseDatesService.getPrisonerCalculationOverview(

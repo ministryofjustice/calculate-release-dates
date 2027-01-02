@@ -20,7 +20,7 @@ export default class ManualCalculationService {
   }
 
   async storeManualCalculation(
-    userName: string,
+    username: string,
     prisonerId: string,
     req: Request,
     token: string,
@@ -42,11 +42,12 @@ export default class ManualCalculationService {
           otherReasonDescription: req.session.otherReasonDescription[prisonerId],
         } as ManualEntryRequest,
         token,
+        username,
       )
-      await this.auditService.publishManualSentenceCalculation(userName, prisonerId, calculation.enteredDates, reasonId)
+      await this.auditService.publishManualSentenceCalculation(username, prisonerId, calculation.enteredDates, reasonId)
       return calculation
     } catch (error) {
-      await this.auditService.publishManualSentenceCalculationFailure(userName, prisonerId, error)
+      await this.auditService.publishManualSentenceCalculationFailure(username, prisonerId, error)
       throw error
     }
   }

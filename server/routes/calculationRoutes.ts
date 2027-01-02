@@ -36,7 +36,7 @@ export default class CalculationRoutes {
 
   public printCalculationSummary: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const calculationRequestId = Number(req.params.calculationRequestId)
     const prisonerDetail = req.prisoner
     const detailedCalculationResults = await this.calculateReleaseDatesService.getResultsWithBreakdownAndAdjustments(
@@ -103,7 +103,7 @@ export default class CalculationRoutes {
   }
 
   public submitCancelQuestion: RequestHandler = async (req, res): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const prisonerDetail = req.prisoner
     const { redirectUrl, cancelQuestion } = req.body
     if (cancelQuestion === 'no') {
@@ -120,7 +120,7 @@ export default class CalculationRoutes {
 
   public complete: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const noDates: string = <string>req.query.noDates
     const calculationRequestId = Number(req.params.calculationRequestId)
     const prisonerDetail = req.prisoner

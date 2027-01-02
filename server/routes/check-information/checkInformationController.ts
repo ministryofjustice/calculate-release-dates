@@ -19,7 +19,7 @@ export default class CheckInformationController implements Controller {
 
   GET = async (req: Request<{ nomsId: string; calculationRequestId: string }>, res: Response): Promise<void> => {
     const { caseloads, userRoles, username, token } = res.locals.user
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
 
     if (!req.session.selectedApprovedDates) {
       req.session.selectedApprovedDates = {}
@@ -47,7 +47,7 @@ export default class CheckInformationController implements Controller {
   }
 
   POST = async (req: Request<{ nomsId: string }, unknown, CheckInformationForm>, res: Response): Promise<void> => {
-    const { nomsId } = req.params
+    const nomsId = req.params.nomsId as string
     const { ersed } = req.body
     const { caseloads, userRoles, username } = res.locals.user
 

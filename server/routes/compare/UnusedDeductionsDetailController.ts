@@ -7,7 +7,8 @@ export default class UnusedDeductionsDetailController implements Controller {
   constructor(private readonly comparisonService: ComparisonService) {}
 
   GET = async (req: Request, res: Response): Promise<void> => {
-    const { comparisonId, personId } = req.params
+    const comparisonId = req.params.comparisonId as string
+    const personId = req.params.personId as string
     const detail = await this.comparisonService.getUnusedDeductionsComparisonPerson(
       comparisonId,
       personId,

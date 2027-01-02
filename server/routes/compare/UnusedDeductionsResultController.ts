@@ -17,7 +17,7 @@ export default class UnusedDeductionsResultController implements Controller {
   constructor(private readonly comparisonService: ComparisonService) {}
 
   GET = async (req: Request, res: Response): Promise<void> => {
-    const { comparisonId } = req.params
+    const comparisonId = req.params.comparisonId as string
     const { pageSize } = config.unusedDeductionsResults
     // No outcome param defaults to mismatches; an explicit empty value means all outcomes
     const outcomeParam = req.query.outcome === undefined ? 'MISMATCH' : req.query.outcome

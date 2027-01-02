@@ -180,6 +180,10 @@ export const featureTogglesToConfigItems = (): ConfigItem[] => {
       description: 'Use Prisoner Search instead of Prison API for prisoner details',
       value: `${featureToggles.usePrisonerSearch}`,
     },
+    {
+      description: 'Use a system token instead of user token for API writes',
+      value: `${featureToggles.useSystemTokenToWriteToNomis}`,
+    },
   ]
 }
 

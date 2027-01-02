@@ -42,6 +42,7 @@ generic-service:
     SHOW_REVOCATION_DATE: "true"
     NEW_CALC_HISTORY_ENABLED: "true"
     USE_PRISONER_SEARCH: "false"
+    USE_SYSTEM_TOKEN_TO_WRITE_TO_NOMIS: "false"
 
   # Pre-existing kubernetes secrets to load as environment variables in the deployment.
   # namespace_secrets:

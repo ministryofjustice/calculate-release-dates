@@ -24,7 +24,7 @@ export default class ApprovedDatesRoutes {
   }
 
   public askApprovedDatesQuestion: RequestHandler = async (req, res): Promise<void> => {
-    const { calculationRequestId } = req.params
+    const calculationRequestId = req.params.calculationRequestId as string
     const prisonerDetail = req.prisoner
     return res.render(
       'pages/approvedDates/approvedDatesQuestion',
@@ -33,7 +33,8 @@ export default class ApprovedDatesRoutes {
   }
 
   public submitApprovedDatesQuestion: RequestHandler = async (req, res): Promise<void> => {
-    const { nomsId, calculationRequestId } = req.params
+    const nomsId = req.params.nomsId as string
+    const calculationRequestId = req.params.calculationRequestId as string
     const prisonerDetail = req.prisoner
     const hasApprovedDates = req.body.approvedDatesQuestion
     if (hasApprovedDates === 'yes') {
@@ -56,7 +57,8 @@ export default class ApprovedDatesRoutes {
 
   public selectApprovedDateTypes: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId, calculationRequestId } = req.params
+    const nomsId = req.params.nomsId as string
+    const calculationRequestId = req.params.calculationRequestId as string
     if (!req.session.selectedApprovedDates) {
       req.session.selectedApprovedDates = {}
     }
@@ -79,7 +81,8 @@ export default class ApprovedDatesRoutes {
 
   public submitApprovedDateTypes: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId, calculationRequestId } = req.params
+    const nomsId = req.params.nomsId as string
+    const calculationRequestId = req.params.calculationRequestId as string
     if (!req.session.selectedApprovedDates) {
       req.session.selectedApprovedDates = {}
     }
@@ -183,7 +186,8 @@ export default class ApprovedDatesRoutes {
   }
 
   public storeSubmitDates: RequestHandler = async (req, res): Promise<void> => {
-    const { nomsId, calculationRequestId } = req.params
+    const nomsId = req.params.nomsId as string
+    const calculationRequestId = req.params.calculationRequestId as string
     const { dateType } = req.query as Record<string, string>
 
     const prisonerDetail = req.prisoner
@@ -268,7 +272,8 @@ export default class ApprovedDatesRoutes {
 
   public loadRemoveDate: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId, calculationRequestId } = req.params
+    const nomsId = req.params.nomsId as string
+    const calculationRequestId = req.params.calculationRequestId as string
     const prisonerDetail = req.prisoner
     const dateToRemove: string = <string>req.query.dateType
     if (this.approvedDatesService.hasApprovedDateToRemove(req, nomsId, dateToRemove)) {
@@ -283,7 +288,8 @@ export default class ApprovedDatesRoutes {
 
   public submitRemoveDate: RequestHandler = async (req, res): Promise<void> => {
     const { username } = res.locals.user
-    const { nomsId, calculationRequestId } = req.params
+    const nomsId = req.params.nomsId as string
+    const calculationRequestId = req.params.calculationRequestId as string
     const dateToRemove: string = <string>req.query.dateType
     const prisonerDetail = req.prisoner
     const fullDateName = await this.manualEntryService.fullStringLookup(username, dateToRemove)

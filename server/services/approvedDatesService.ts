@@ -19,7 +19,7 @@ export default class ApprovedDatesService {
 
   public async getConfig(username: string, req: Request): Promise<DateSelectConfiguration> {
     const config = await this.getApprovedDatesConfig(username)
-    this.enrichConfiguration(config, req, req.params.nomsId)
+    this.enrichConfiguration(config, req, req.params.nomsId as string)
     return config
   }
 
@@ -56,10 +56,11 @@ export default class ApprovedDatesService {
       return { error: true, config: { ...config, ...hdcadMissingHdcedError } }
     }
 
-    req.session.selectedApprovedDates[req.params.nomsId] = await this.dateTypeConfigurationService.configureViaBackend(
+    const nomsId = req.params.nomsId as string
+    req.session.selectedApprovedDates[nomsId] = await this.dateTypeConfigurationService.configureViaBackend(
       username,
       req.body.dateSelect,
-      req.session.selectedApprovedDates[req.params.nomsId],
+      req.session.selectedApprovedDates[nomsId],
     )
     const error = false
     return { error, config: null }

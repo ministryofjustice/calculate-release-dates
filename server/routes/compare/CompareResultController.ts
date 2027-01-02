@@ -11,7 +11,7 @@ export default class CompareResultController implements Controller {
   ) {}
 
   GET = async (req: Request, res: Response): Promise<void> => {
-    const { bulkComparisonResultId } = req.params
+    const bulkComparisonResultId = req.params.bulkComparisonResultId as string
     const { username, userRoles, caseloadMap } = res.locals.user
 
     const comparison = await this.comparisonService.getPrisonComparison(bulkComparisonResultId, username)
