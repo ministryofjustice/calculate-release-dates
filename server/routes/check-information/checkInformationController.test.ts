@@ -1218,7 +1218,7 @@ describe('CheckInformationController', () => {
             'The from date for Unlawfully at Large (UAL) must be the first day the prisoner was deemed UAL.',
           )
           expect(res.text).toContain(
-            '<a href="http://localhost:8002/AB1234AB">Update these details in the Adjustments tab</a>',
+            '<p class="govuk-body">Update these details in the <a href="http://localhost:8002/AB1234AB">Adjustments</a> tab.</p>',
           )
           expect(res.text).not.toContain('Update these details in NOMIS')
         })
@@ -1261,7 +1261,7 @@ describe('CheckInformationController', () => {
             'The from date for Additional days awarded (ADA) should be the date of the adjudication hearing.',
           )
           expect(res.text).toContain(
-            '<a href="http://127.0.0.1:3000/manage-adjudications/adjudication-history/A1234AA">Update these details in Adjudications</a>',
+            '<p class="govuk-body">Update these details in <a href="http://127.0.0.1:3000/manage-adjudications/adjudication-history/A1234AA">Adjudications</a>.</p>',
           )
           expect(res.text).not.toContain('Update these details in NOMIS')
         })
@@ -1304,7 +1304,7 @@ describe('CheckInformationController', () => {
             'Sentence starting on 2019-12-12 in Court case CASE001 at Court 1 for offence Rape of a minor must include a fine amount',
           )
           expect(res.text).toContain(
-            '<a href="http://localhost:8002/AB1234AB">Update these details in the Court cases tab</a>',
+            '<p class="govuk-body">Update these details in the <a href="http://localhost:8002/AB1234AB">Court cases</a> tab.</p>',
           )
           expect(res.text).not.toContain('Update these details in NOMIS')
         })
@@ -1353,7 +1353,7 @@ describe('CheckInformationController', () => {
             'The sentence type for Court case CASE001 at Court 1  for offence Rape of a minor is invalid for the sentence date 2019-12-12 entered.',
           )
           expect(res.text).toContain(
-            '<a href="http://localhost:8002/AB1234AB">Update these details in the Court cases tab</a>',
+            '<p class="govuk-body">Update these details in the <a href="http://localhost:8002/AB1234AB">Court cases</a> tab.</p>',
           )
           expect(res.text).not.toContain('Update these details in NOMIS')
         })
@@ -1396,7 +1396,7 @@ describe('CheckInformationController', () => {
             'The fixed term recalls in this calculation must all be the same, either 14, 28 or 56 days.',
           )
           expect(res.text).toContain(
-            '<a href="http://localhost:8002/AB1234AB">Update these details in the Recalls tab</a>',
+            '<p class="govuk-body">Update these details in the <a href="http://localhost:8002/AB1234AB">Recalls</a> tab.</p>',
           )
           expect(res.text).not.toContain('Update these details in NOMIS')
         })
@@ -1445,7 +1445,7 @@ describe('CheckInformationController', () => {
             'A 14-day fixed term recall has been selected. Based on the sentence information, this should be a 28-day fixed term recall.',
           )
           expect(res.text).toContain(
-            '<a href="http://localhost:8002/AB1234AB">Update these details in the Recalls tab</a>',
+            '<p class="govuk-body">Update these details in the <a href="http://localhost:8002/AB1234AB">Recalls</a> tab.</p>',
           )
           expect(res.text).not.toContain('Update these details in NOMIS')
         })
@@ -1502,14 +1502,14 @@ describe('CheckInformationController', () => {
             'Some other validation message as there is currently only one Adjustments related error message.',
           )
           expect(res.text).toContain(
-            '<a href="http://localhost:8002/AB1234AB">Update these details in the Adjustments tab</a>',
+            '<p class="govuk-body">Update these details in the <a href="http://localhost:8002/AB1234AB">Adjustments</a> tab.</p>',
           )
           expect(res.text).toContain(
             'A 14-day fixed term recall has been selected. Based on the sentence information, this should be a 28-day fixed term recall.',
           )
           expect(res.text).toContain('A return to custody date must be entered for a fixed term recall sentence.')
           expect(res.text).toContain(
-            '<a href="http://localhost:8002/AB1234AB">Update these details in the Recalls tab</a>',
+            '<p class="govuk-body">Update these details in the <a href="http://localhost:8002/AB1234AB">Recalls</a> tab.</p>',
           )
           expect(res.text).toContain('This is a NOMIS related error message')
           expect(res.text).toContain('Update these details in NOMIS and then')
